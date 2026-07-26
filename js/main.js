@@ -89,7 +89,10 @@ document.addEventListener('DOMContentLoaded', () => {
             { src: 'assets/logo/who.png', alt: 'WHO' },
             { src: 'assets/logo/adidas.png', alt: 'Adidas' },
             { src: 'assets/logo/eduplus.webp', alt: 'Eduplus' },
-            { src: 'assets/logo/nfl-logo.png', alt: 'NFL' }
+            { src: 'assets/logo/nfl-logo.png', alt: 'NFL' },
+            { src: 'assets/logo/Nokia-Logo.png', alt: 'Nokia' },
+            { src: 'assets/logo/free-mercedes-icon-svg-download-png-202855.webp', alt: 'Mercedes-Benz' },
+            { src: 'assets/logo/icon.webp', alt: 'Organization Icon' }
         ];
 
         const slots = [...acknowledgmentLogos].map((logoCard, slotIndex) => ({
