@@ -144,6 +144,17 @@
 
                 <!-- Text Area (Right) -->
                 <div class="hero-text">
+                    <div class="appreciation-stack" aria-label="Appreciation letters">
+                        <button type="button" class="letter-card letter-card-left" data-letter-src="assets/appriciation-letter/appreciation_letter_universityleiden.png" data-letter-title="University of Leiden Appreciation Letter" data-letter-org="University of Leiden">
+                            <img src="assets/appriciation-letter/appreciation_letter_universityleiden.png" alt="Appreciation letter from University of Leiden">
+                        </button>
+                        <button type="button" class="letter-card letter-card-center" data-letter-src="assets/appriciation-letter/appriciationfrom-lg.png" data-letter-title="LG Electronics Appreciation Letter" data-letter-org="LG Electronics">
+                            <img src="assets/appriciation-letter/appriciationfrom-lg.png" alt="Appreciation letter from LG Electronics">
+                        </button>
+                        <button type="button" class="letter-card letter-card-right" data-letter-src="assets/appriciation-letter/appriciation-from-nasa.png" data-letter-title="NASA Appreciation Letter" data-letter-org="NASA">
+                            <img src="assets/appriciation-letter/appriciation-from-nasa.png" alt="Appreciation letter from NASA">
+                        </button>
+                    </div>
                     <h1 class="hacker-name" aria-label="Vinay Sharma">Vinay Sharma</h1>
                     <h2 class="role-subtitle"><span id="typed-role">SECURITY ENGINEER</span><span
                             class="typed-cursor" aria-hidden="true">_</span></h2>
@@ -163,6 +174,23 @@
                     Discovered Critical Vulnerabilities For</p>
             </div>
         </section>
+
+        <div class="letter-modal" id="letter-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="letter-modal-title">
+            <div class="letter-modal-backdrop" data-letter-close></div>
+            <div class="letter-modal-panel" role="document">
+                <button type="button" class="letter-modal-close" aria-label="Close letter preview" data-letter-close>
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="letter-modal-frame">
+                    <img id="letter-modal-image" src="" alt="">
+                </div>
+                <div class="letter-modal-meta">
+                    <span class="workspace-label">APPRECIATION LETTER</span>
+                    <h3 id="letter-modal-title"></h3>
+                    <p id="letter-modal-org"></p>
+                </div>
+            </div>
+        </div>
 
         <!-- Impact Stats Strip -->
         <section id="impact" class="stats-section">

@@ -310,11 +310,202 @@ img {
 }
 
 .hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
     /* Centers name and role subtitle */
     z-index: 15;
     flex: 1;
     /* allow it to take remaining width */
+}
+
+.appreciation-stack {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.45rem;
+    margin: 0 auto 1.05rem;
+    padding: 0.1rem 0 0;
+}
+
+.letter-card {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    display: grid;
+    justify-items: center;
+    transform-origin: center bottom;
+    transition: transform 0.28s ease, filter 0.28s ease;
+}
+
+.letter-card img {
+    display: block;
+    width: 100%;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.75);
+    object-fit: contain;
+    height: auto;
+}
+
+.letter-card:hover,
+.letter-card:focus-visible {
+    transform: translateY(-5px) scale(1.015);
+    outline: none;
+}
+
+.letter-card-left {
+    width: 106px;
+    animation: letterFloatLeft 6.2s ease-in-out infinite;
+}
+
+.letter-card-left img {
+    box-shadow: 0 18px 34px rgba(15, 23, 42, 0.18);
+}
+
+.letter-card-center {
+    width: 156px;
+    margin-bottom: -0.1rem;
+    animation: letterFloatCenter 6.8s ease-in-out infinite;
+}
+
+.letter-card-center img {
+    box-shadow: 0 22px 42px rgba(15, 23, 42, 0.22);
+}
+
+.letter-card-right {
+    width: 106px;
+    animation: letterFloatRight 6.4s ease-in-out infinite;
+}
+
+.letter-card-right img {
+    box-shadow: 0 18px 34px rgba(15, 23, 42, 0.18);
+}
+
+.letter-card-left {
+    transform: rotate(-9deg) translateY(2px);
+}
+
+.letter-card-center {
+    transform: translateY(-8px);
+}
+
+.letter-card-right {
+    transform: rotate(9deg) translateY(2px);
+}
+
+@keyframes letterFloatLeft {
+    0%, 100% { transform: rotate(-9deg) translateY(2px); }
+    50% { transform: rotate(-10.5deg) translateY(-4px); }
+}
+
+@keyframes letterFloatCenter {
+    0%, 100% { transform: translateY(-8px); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes letterFloatRight {
+    0%, 100% { transform: rotate(9deg) translateY(2px); }
+    50% { transform: rotate(10.5deg) translateY(-4px); }
+}
+
+.letter-modal {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 9999;
+}
+
+.letter-modal.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.letter-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(10px);
+}
+
+.letter-modal-panel {
+    position: relative;
+    width: min(92vw, 720px);
+    max-height: min(88vh, 940px);
+    display: grid;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    border-radius: 22px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    box-shadow: 0 30px 90px rgba(15, 23, 42, 0.34);
+    transform: translateY(14px) scale(0.98);
+    transition: transform 0.25s ease;
+    z-index: 1;
+}
+
+.letter-modal.is-open .letter-modal-panel {
+    transform: translateY(0) scale(1);
+}
+
+.letter-modal-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--text-main);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.letter-modal-frame {
+    overflow: hidden;
+    border-radius: 16px;
+    background: #eef2f7;
+    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.05);
+}
+
+.letter-modal-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: min(72vh, 820px);
+    object-fit: contain;
+}
+
+.letter-modal-meta {
+    display: grid;
+    gap: 0.3rem;
+    padding: 0 0.15rem 0.1rem;
+}
+
+.letter-modal-meta h3 {
+    margin: 0;
+    color: var(--text-main);
+    font-size: 1.1rem;
+}
+
+.letter-modal-meta p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+}
+
+body.letter-modal-open {
+    overflow: hidden;
 }
 
 .hero-text h1 {
@@ -1162,6 +1353,20 @@ footer p {
 
     .projects-grid {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .appreciation-stack {
+        margin-bottom: 0.9rem;
+        gap: 0.35rem;
+    }
+
+    .letter-card-left,
+    .letter-card-right {
+        width: 92px;
+    }
+
+    .letter-card-center {
+        width: 132px;
     }
 }
 
@@ -2071,6 +2276,12 @@ footer p {
         width: 100%;
     }
 
+    .appreciation-stack {
+        gap: 0.3rem;
+        margin-bottom: 0.75rem;
+        flex-wrap: wrap;
+    }
+
     .role-subtitle {
         font-size: 0.82rem;
         letter-spacing: 1.4px;
@@ -2134,6 +2345,16 @@ footer p {
         order: 2;
         width: 100%;
         margin: 0 auto;
+    }
+
+    .appreciation-stack {
+        width: 100%;
+    }
+
+    .letter-card-left,
+    .letter-card-center,
+    .letter-card-right {
+        width: min(31vw, 96px);
     }
 
     .section-title {
@@ -2245,6 +2466,16 @@ footer p {
 
     .hero-text h1 {
         font-size: 2.2rem;
+    }
+
+    .appreciation-stack {
+        gap: 0.25rem;
+    }
+
+    .letter-card-left,
+    .letter-card-center,
+    .letter-card-right {
+        width: min(31vw, 88px);
     }
 
     .role-subtitle {

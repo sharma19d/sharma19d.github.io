@@ -148,6 +148,56 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    /* ---------- Appreciation letter preview modal ---------- */
+    const letterCards = document.querySelectorAll('[data-letter-src]');
+    const letterModal = document.getElementById('letter-modal');
+    const letterModalImage = document.getElementById('letter-modal-image');
+    const letterModalTitle = document.getElementById('letter-modal-title');
+    const letterModalOrg = document.getElementById('letter-modal-org');
+
+    if (letterCards.length && letterModal && letterModalImage && letterModalTitle && letterModalOrg) {
+        let activeLetterCard = null;
+
+        const closeLetterModal = () => {
+            letterModal.classList.remove('is-open');
+            letterModal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('letter-modal-open');
+            if (activeLetterCard) {
+                activeLetterCard.focus();
+                activeLetterCard = null;
+            }
+        };
+
+        const openLetterModal = card => {
+            const src = card.dataset.letterSrc;
+            const title = card.dataset.letterTitle || 'Appreciation Letter';
+            const org = card.dataset.letterOrg || '';
+
+            letterModalImage.src = src;
+            letterModalImage.alt = title;
+            letterModalTitle.textContent = title;
+            letterModalOrg.textContent = org;
+            letterModal.classList.add('is-open');
+            letterModal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('letter-modal-open');
+            activeLetterCard = card;
+        };
+
+        letterCards.forEach(card => {
+            card.addEventListener('click', () => openLetterModal(card));
+        });
+
+        letterModal.querySelectorAll('[data-letter-close]').forEach(node => {
+            node.addEventListener('click', closeLetterModal);
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && letterModal.classList.contains('is-open')) {
+                closeLetterModal();
+            }
+        });
+    }
+
     /* ---------- Typed role rotator ---------- */
     const roleEl = document.getElementById('typed-role');
     if (roleEl && !prefersReducedMotion) {
