@@ -1,34 +1,23 @@
-import type { ComponentType } from 'react'
+import { useLayoutEffect, type ComponentType } from 'react'
+
+import { GlassToaster } from '@/components/liquid-glass/glass-toast'
+
 
 import { Band, SiteFooter, column } from './site/chrome'
 import { DocsShell } from './site/doc-page'
 import { SiteHeader } from './site/header'
 import { Home } from './site/home'
-import {
-  AboutPage,
-  AdvisoriesPage,
-  CertificationsPage,
-  ContactPage,
-  ExperiencePage,
-  GalleryPage,
-  ImpactPage,
-  ProjectsPage,
-  RecognitionPage,
-  WritingPage,
-} from './site/pages'
-import { Link, usePath } from './site/router'
+import { AboutPage, ExperiencePage, MediaPage, ProjectsPage, ResearchPage } from './site/pages'
+import { REDIRECTS } from './site/content'
+import { toaster } from './site/showcase'
+import { Link, navigate, usePath } from './site/router'
 
 const ROUTES: Record<string, ComponentType> = {
   '/about': AboutPage,
-  '/impact': ImpactPage,
-  '/advisories': AdvisoriesPage,
-  '/recognition': RecognitionPage,
+  '/research': ResearchPage,
   '/projects': ProjectsPage,
   '/experience': ExperiencePage,
-  '/certifications': CertificationsPage,
-  '/gallery': GalleryPage,
-  '/writing': WritingPage,
-  '/contact': ContactPage,
+  '/media': MediaPage,
 }
 
 function NotFound() {
@@ -45,6 +34,14 @@ function NotFound() {
 
 export function App() {
   const path = usePath()
+  // Old addresses (the ten pages before they became five) land where their content now is.
+  const moved = REDIRECTS[path]
+  useLayoutEffect(() => {
+    if (moved) {
+      history.replaceState(null, '', '/')
+      navigate(moved)
+    }
+  }, [moved])
   const home = path === '/'
   const Page = ROUTES[path]
   return (
@@ -55,7 +52,7 @@ export function App() {
       {home && <Band />}
       <SiteHeader />
       <div id="content" className="flex-1">
-        {home ? <Home /> : Page ? (
+        {moved ? null : home ? <Home /> : Page ? (
           <DocsShell>
             <Page />
           </DocsShell>
@@ -64,6 +61,7 @@ export function App() {
         )}
       </div>
       <SiteFooter />
+      <GlassToaster toaster={toaster} title="Notifications" />
     </div>
   )
 }

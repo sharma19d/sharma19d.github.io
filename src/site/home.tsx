@@ -1,5 +1,3 @@
-import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowRight02Icon } from '@hugeicons/core-free-icons'
 import { useEffect, useRef, type CSSProperties } from 'react'
 
 import { GlassSlideToConfirm } from '@/components/liquid-glass'
@@ -7,7 +5,9 @@ import { SWEEP, pullPage, sweepFrom, sweepPage, type SweepFrom } from '@/compone
 
 import { FrameSection, column } from './chrome'
 import { CodeBlock, ContactCommand } from './code'
-import { HERO, LANDING, PAGES, STATS, WHOAMI, pathOf } from './content'
+import { HERO, LANDING, WHOAMI } from './content'
+import { LetterStack } from './letters'
+import { Showcase } from './showcase'
 import { Link, navigate } from './router'
 import { ENTERED_KEY } from './theme'
 
@@ -62,7 +62,11 @@ export function Home() {
       {/* ── Hero: one promise, then the glass ── */}
       <section className="relative overflow-hidden">
         <div className={`${column} bg-background`}>
-          <div className="relative flex min-h-[max(560px,calc(100svh-var(--band,0px)))] flex-col items-center justify-center px-4 pt-28 pb-20 text-center sm:px-5 sm:pt-32 sm:pb-24">
+          <div className="relative flex min-h-[max(640px,calc(100svh-var(--band,0px)))] flex-col items-center justify-center px-4 pt-28 pb-16 text-center sm:px-5 sm:pt-28 sm:pb-20">
+            <div className="enter mb-8" style={at(0.2, '12px')}>
+              <LetterStack />
+              <p className="mt-4 font-mono text-caption text-faint">Letters of appreciation · NASA · LG · Leiden</p>
+            </div>
             <h1 className="font-display text-[46px] leading-[1.0] tracking-[-0.015em] text-balance text-foreground sm:text-[clamp(46px,9vw,128px)] sm:whitespace-nowrap">
               <span className="enter -m-6 block p-6" style={at(0.4)}>
                 {HERO.line}
@@ -71,7 +75,20 @@ export function Home() {
             <p className="enter mt-6 max-w-[40ch] text-lead leading-relaxed text-balance text-muted-foreground sm:text-[19px]" style={at(0.6, '12px')}>
               {HERO.subtitle}
             </p>
-            <div ref={slide} className="enter mt-12 flex w-full justify-center" style={at(0.75, '12px')}>
+            <ul className="enter mt-6 flex max-w-[44rem] flex-wrap justify-center gap-2" style={at(0.68, '12px')}>
+              {LANDING.proof.map((p) => (
+                <li key={p}>
+                  <Link
+                    to={p.startsWith('CVE') ? '/research' : '/research#halls-of-fame'}
+                    className="press inline-flex h-7 items-center gap-1.5 rounded-full border border-border bg-surface px-3 text-caption text-muted-foreground hover:text-foreground"
+                  >
+                    <span aria-hidden className={`size-1.5 rounded-full ${p.startsWith('CVE') ? 'bg-kind-removed' : 'bg-kind-new'}`} />
+                    <span className={p.startsWith('CVE') ? 'font-mono' : ''}>{p}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div ref={slide} className="enter mt-10 flex w-full justify-center" style={at(0.8, '12px')}>
               <div data-sweep-keep="" className="-mx-20 -mt-12 -mb-28 box-content w-full max-w-sm rounded-[80px] px-20 pt-12 pb-28">
                 <GlassSlideToConfirm size="xl" fill={false} pendingLabel={HERO.opening} successLabel={HERO.opening} onConfirm={open}>
                   {HERO.slide}
@@ -82,45 +99,16 @@ export function Home() {
         </div>
       </section>
 
-      {/* ── The pages as a line of names ── */}
-      <FrameSection inner="px-6 pt-24 pb-32 sm:pt-28 md:pb-40">
-        <p className="mx-auto max-w-[30ch] text-center font-display text-[26px] leading-[1.18] tracking-[-0.01em] text-balance sm:text-[36px]">
+      {/* ── The record: every highlight live, in the reference's grid of tiles ── */}
+      <FrameSection id="record" className="scroll-mt-14" inner="px-2 pt-24 pb-3 sm:px-3 sm:pt-28">
+        <p className="mx-auto mb-14 max-w-[30ch] px-4 text-center font-display text-[26px] leading-[1.18] tracking-[-0.01em] text-balance sm:mb-20 sm:text-[36px]">
           <span className="text-foreground">{LANDING.set.title}</span> <span className="text-muted-foreground">{LANDING.set.description}</span>
         </p>
-        <ul className="mx-auto mt-10 flex max-w-[52rem] flex-wrap justify-center gap-x-5 gap-y-2 text-body text-muted-foreground">
-          {PAGES.map((page) => (
-            <li key={page.slug}>
-              <Link to={pathOf(page)} className="transition-colors duration-150 hover:text-foreground">
-                {page.title}
-              </Link>
-            </li>
-          ))}
-          <li>
-            <a href="/assets/ressume/Vinay_Sharma_Resume.pdf" download className="group inline-flex items-center gap-1 text-foreground">
-              Download CV
-              <HugeiconsIcon icon={ArrowRight02Icon} aria-hidden className="size-4 motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:translate-x-0.5" />
-            </a>
-          </li>
-        </ul>
-      </FrameSection>
-
-      {/* ── Facts: three numbers and a lot of air ── */}
-      <FrameSection inner="px-6 py-28 sm:px-10 md:py-40">
-        <h2 className={`${h2} mx-auto max-w-[20ch] text-center`}>{LANDING.facts.title}</h2>
-        <div className="mt-16 grid gap-14 md:mt-24 md:grid-cols-3 md:gap-8">
-          {[STATS[0], STATS[2], STATS[3]].map((item, n) => (
-            <div key={item.fig} className="flex flex-col items-center text-center">
-              <p className="font-mono text-caption text-muted-foreground">Fig 0.{n + 1}</p>
-              <p className="mt-6 text-[64px] leading-none font-semibold tracking-[-0.05em] text-foreground tabular-nums sm:text-[80px]">{item.stat}</p>
-              <p className="mt-4 text-lead font-medium tracking-[-0.01em] text-foreground">{item.title}</p>
-              <p className="mt-3 max-w-[32ch] text-body leading-relaxed text-pretty text-muted-foreground">{item.body}</p>
-            </div>
-          ))}
-        </div>
+        <Showcase />
       </FrameSection>
 
       {/* ── Contact: an inset panel whose colour rises out of the page ── */}
-      <FrameSection id="start" className="scroll-mt-14" inner="p-2 sm:p-3">
+      <FrameSection id="contact" className="scroll-mt-14" inner="p-2 sm:p-3">
         <div className="rounded-[28px] bg-[linear-gradient(to_bottom,var(--background),var(--muted)_420px)] px-6 pt-24 pb-14 sm:px-12 md:pt-32 md:pb-16">
           <div className="mx-auto flex max-w-[34rem] flex-col items-center gap-4 text-center">
             <h2 className={h2}>{LANDING.contact.title}</h2>
@@ -131,7 +119,7 @@ export function Home() {
               <ContactCommand />
               <p className="px-1 text-body-sm leading-relaxed text-muted-foreground">
                 Prefer to read first? Start with my published research.{' '}
-                <Link to="/advisories" className="text-foreground underline decoration-border-strong underline-offset-4 hover:decoration-foreground">
+                <Link to="/research" className="text-foreground underline decoration-border-strong underline-offset-4 hover:decoration-foreground">
                   Security advisories
                 </Link>
               </p>

@@ -147,7 +147,7 @@ export function Band() {
       <div className={column}>
         <Rivets at={['bl', 'br']} />
         <Link
-          to="/recognition"
+          to="/research#halls-of-fame"
           data-sweep-above=""
           className="band relative flex h-(--band) items-center overflow-hidden text-caption font-medium whitespace-nowrap text-foreground -outline-offset-2 [--edge:3rem] sm:[--edge:5rem]"
         >
@@ -230,7 +230,13 @@ export function SiteFooter() {
         </div>
         <nav aria-label={GROUPS[0].title} className="flex flex-col gap-2">
           <p className={head}>Portfolio</p>
-          {groupLinks(['start', 'more'])}
+          <Link to="/" className={link}>
+            Highlights
+          </Link>
+          {groupLinks(['profile', 'more'])}
+          <Link to="/#contact" className={link}>
+            Contact
+          </Link>
         </nav>
         <nav aria-label="Elsewhere" className="flex flex-col gap-2 lg:col-start-4 lg:row-start-1">
           <p className={head}>Elsewhere</p>
@@ -240,9 +246,9 @@ export function SiteFooter() {
             </a>
           ))}
         </nav>
-        <nav aria-label="Research and work" className="flex flex-col gap-2 lg:col-start-3 lg:row-start-1">
-          <p className={head}>Research &amp; work</p>
-          {groupLinks(['research', 'work'])}
+        <nav aria-label="Work" className="flex flex-col gap-2 lg:col-start-3 lg:row-start-1">
+          <p className={head}>Work</p>
+          {groupLinks(['work'])}
         </nav>
       </div>
       <div className="border-t border-rail">

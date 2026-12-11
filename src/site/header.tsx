@@ -63,7 +63,7 @@ function Socials() {
 const item = 'group flex rounded-lg transition-colors duration-100 hover:bg-muted hover:duration-0'
 
 function PortfolioPanel() {
-  const pages = PAGES.filter((p) => p.group === 'start' || p.group === 'more')
+  const pages = PAGES
   return (
     <div className="flex w-[min(520px,calc(100vw-2rem))] flex-col gap-1 p-2">
       <ul className="flex flex-col gap-0.5">
@@ -95,10 +95,10 @@ function PortfolioPanel() {
 type Hl = { x: number; w: number; instant: boolean }
 
 const DOCK = [
-  { to: '/advisories', label: 'Advisories' },
+  { to: '/research', label: 'Research' },
   { to: '/projects', label: 'Projects' },
-  { to: '/writing', label: 'Writing' },
-  { to: '/contact', label: 'Contact', wide: true },
+  { to: '/experience', label: 'Experience' },
+  { to: '/#contact', label: 'Contact', wide: true },
 ]
 
 function Dock({ path }: { path: string }) {
@@ -122,7 +122,7 @@ function Dock({ path }: { path: string }) {
     },
     onFocus: (e: FocusEvent<HTMLElement>) => moveTo(e.currentTarget),
   }
-  const inPortfolio = PAGES.some((p) => (p.group === 'start' || p.group === 'more') && path === pathOf(p) && !DOCK.some((d) => d.to === path))
+  const inPortfolio = PAGES.some((p) => path === pathOf(p) && !DOCK.some((d) => d.to === path))
 
   return (
     <NavigationMenu

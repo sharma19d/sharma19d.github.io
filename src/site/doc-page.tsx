@@ -30,12 +30,12 @@ export function Pill({ children }: { children: ReactNode }) {
   )
 }
 
-const PILLS: Record<string, string> = { projects: 'Active', advisories: 'New' }
+const PILLS: Record<string, string> = { projects: 'Active', research: 'New' }
 
 function OpenCard() {
   return (
     <Link
-      to="/contact"
+      to="/#contact"
       className="group flex min-h-9 items-center gap-2 rounded-xl border border-border bg-surface py-1.5 pr-2 pl-3 text-ui transition-colors duration-150 hover:bg-muted"
     >
       <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-kind-new" />
@@ -70,7 +70,11 @@ export function DocsSidebar() {
           </div>
         ))}
       </nav>
-      <div className="pt-4">
+      <div className="flex flex-col gap-2 pt-4">
+        <Link to="/" className="group flex min-h-9 items-center gap-2 rounded-xl py-1.5 pr-2 pl-3 text-ui text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground">
+          <HugeiconsIcon icon={ArrowLeft02Icon} aria-hidden className="size-3.5" />
+          Highlights
+        </Link>
         <OpenCard />
       </div>
     </aside>
@@ -206,7 +210,7 @@ export function Rail() {
   return (
     <>
       <section className="mt-8 overflow-hidden rounded-xl border border-border">
-        <BoxHead to="/recognition">Recognized by</BoxHead>
+        <BoxHead to="/research#halls-of-fame">Recognized by</BoxHead>
         <ul className="-mr-px -mb-px grid grid-cols-2">
           {ORGS.map((o) => (
             <li key={o.name} className="flex h-14 items-center justify-center border-r border-b border-border px-3">
@@ -216,7 +220,7 @@ export function Rail() {
         </ul>
       </section>
       <section className="mt-3 overflow-hidden rounded-xl border border-border">
-        <BoxHead to="/advisories">Published CVEs</BoxHead>
+        <BoxHead to="/research">Published CVEs</BoxHead>
         <ul className="flex flex-col divide-y divide-border font-mono text-micro">
           {['CVE-2025-61148', 'CVE-2026-141297'].map((c) => (
             <li key={c} className="flex h-9 items-center gap-2 px-3 text-muted-foreground">

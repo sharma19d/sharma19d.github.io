@@ -25,10 +25,9 @@ export const HERO = {
 /** The band above the header on the landing page. */
 export const BAND = 'Discovered critical vulnerabilities for NASA · WHO · Harvard University · Adidas'
 
-export type GroupId = 'start' | 'research' | 'work' | 'more'
+export type GroupId = 'profile' | 'work' | 'more'
 export const GROUPS: { id: GroupId; title: string }[] = [
-  { id: 'start', title: 'Get started' },
-  { id: 'research', title: 'Research' },
+  { id: 'profile', title: 'Profile' },
   { id: 'work', title: 'Work' },
   { id: 'more', title: 'More' },
 ]
@@ -36,17 +35,23 @@ export const GROUPS: { id: GroupId; title: string }[] = [
 export type Page = { slug: string; group: GroupId; title: string; description: string }
 
 export const PAGES: Page[] = [
-  { slug: 'about', group: 'start', title: 'About', description: 'Security researcher and B.Tech Computer Science student. I find how systems break, and help make them secure.' },
-  { slug: 'impact', group: 'start', title: 'Impact', description: 'Published CVEs, organizations secured, and the numbers behind the research.' },
-  { slug: 'advisories', group: 'research', title: 'Advisories', description: 'Publicly registered vulnerabilities and official recognitions from my research.' },
-  { slug: 'recognition', group: 'research', title: 'Hall of Fame', description: 'Organizations that acknowledged my responsible disclosures.' },
+  { slug: 'about', group: 'profile', title: 'About', description: 'Security researcher and B.Tech Computer Science student. I find how systems break, and help make them secure.' },
+  { slug: 'research', group: 'work', title: 'Research', description: 'Publicly registered vulnerabilities, vendor credits and halls of fame from my research.' },
   { slug: 'projects', group: 'work', title: 'Projects', description: 'Featured work, from an agentic AI IoT firewall to a 100kV Marx generator.' },
-  { slug: 'experience', group: 'work', title: 'Experience', description: 'Where I have built and broken things for a living.' },
-  { slug: 'certifications', group: 'work', title: 'Certifications', description: 'Credentials in API, network and web security.' },
-  { slug: 'gallery', group: 'more', title: 'Gallery', description: 'Moments from hackathons, team wins, and prize distributions.' },
-  { slug: 'writing', group: 'more', title: 'Writing', description: 'Sharing my cybersecurity knowledge and research through videos and articles.' },
-  { slug: 'contact', group: 'more', title: 'Contact', description: "I'm always open to discussing web security, penetration testing, or unique project opportunities." },
+  { slug: 'experience', group: 'work', title: 'Experience', description: 'Where I have built and broken things for a living, and the credentials behind it.' },
+  { slug: 'media', group: 'more', title: 'Media', description: 'Hackathons, team wins and prize distributions, and the videos and articles where I share my research.' },
 ]
+
+/** Old addresses, kept working. */
+export const REDIRECTS: Record<string, string> = {
+  '/impact': '/about#in-numbers',
+  '/advisories': '/research',
+  '/recognition': '/research#halls-of-fame',
+  '/certifications': '/experience#certifications',
+  '/gallery': '/media',
+  '/writing': '/media#articles',
+  '/contact': '/#contact',
+}
 
 export const pageBySlug = (slug: string) => PAGES.find((p) => p.slug === slug)
 export const pathOf = (p: Page) => `/${p.slug}`
@@ -278,12 +283,20 @@ export const ARTICLES = [
 // ── Landing ──
 
 export const LANDING = {
-  set: { title: 'The work.', description: 'Advisories, projects and research. Each page holds one part of it, so finding what you need takes a second.' },
-  facts: { title: 'Built to find what others miss' },
+  set: { title: 'The record.', description: 'Every highlight is live: press, drag and open them. Each one leads to the full story.' },
+  proof: ['CVE-2025-61148', 'CVE-2026-141297', 'NASA Hall of Fame', 'WHO', 'Harvard'],
   contact: {
     title: 'Ready to secure your infrastructure?',
     description: "I'm always open to discussing web security, penetration testing, or unique project opportunities.",
   },
+}
+
+/** What the current role is, for the "Currently" popover. */
+export const NOW = {
+  label: 'Now at Fiinny',
+  title: 'Full Stack Developer Intern',
+  where: 'Fiinny · Remote · May 2026 – Present',
+  points: ['Secure backend systems and RESTful APIs', 'Client-side hardening: XSS, CSRF, open redirects', 'Secure deployment, secrets and container hardening'],
 }
 
 export const WHOAMI = `const vinay = {
