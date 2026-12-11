@@ -3,7 +3,7 @@ import { useLayoutEffect, type ComponentType } from 'react'
 import { GlassToaster } from '@/components/liquid-glass/glass-toast'
 
 
-import { Band, SiteFooter, column } from './site/chrome'
+import { SiteFooter, column } from './site/chrome'
 import { DocsShell } from './site/doc-page'
 import { SiteHeader } from './site/header'
 import { Home } from './site/home'
@@ -49,7 +49,6 @@ export function App() {
       <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2">
         Skip to content
       </a>
-      {home && <Band />}
       <SiteHeader />
       <div id="content" className="flex-1">
         {moved ? null : home ? <Home /> : Page ? (

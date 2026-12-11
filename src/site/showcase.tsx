@@ -109,7 +109,7 @@ export function ImpactDemo() {
           { value: 'cves', label: 'CVEs' },
           { value: 'orgs', label: 'Orgs' },
           { value: 'inst', label: 'Reach' },
-          { value: 'acc', label: 'ML' },
+          { value: 'acc', label: 'AUC' },
         ]}
       />
     </div>
@@ -182,8 +182,8 @@ export function ProjectsDemo() {
           </span>
         </div>
         <div>
-          <p className="text-[22px] leading-tight font-semibold tracking-[-0.03em]">Agentic AI IoT Security</p>
-          <p className="mt-1 text-[11px] font-medium opacity-60">Raspberry Pi 5 · no cloud</p>
+          <p className="text-[22px] leading-tight font-semibold tracking-[-0.03em]">Local IoT Security</p>
+          <p className="mt-1 text-[11px] font-medium opacity-60">0.983 ROC-AUC · no cloud</p>
         </div>
       </GlassCard>
       <GlassCard live className="hidden size-44 flex-col justify-between p-4 @min-[452px]:flex">

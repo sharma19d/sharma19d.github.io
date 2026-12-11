@@ -3,7 +3,7 @@
 export const PERSON = {
   name: 'Vinay Sharma',
   role: 'Security Researcher',
-  title: 'Application Security Engineer',
+  title: 'Software Engineer with a Security Focus',
   email: 'vinayyssharma17@gmail.com',
   cv: '/assets/ressume/Vinay_Sharma_Resume.pdf',
   photo: '/personal-photo.png',
@@ -16,14 +16,11 @@ export const PERSON = {
 
 export const HERO = {
   line: 'Vinay Sharma.',
-  subtitle: 'Security researcher who breaks things to make them safer.',
+  subtitle: 'Software engineer and security researcher. I build secure systems, and break insecure ones.',
   roles: ['Security Engineer', 'Penetration Tester', 'Bug Hunter', 'Builder'],
   slide: 'Slide to explore',
   opening: 'Opening',
 }
-
-/** The band above the header on the landing page. */
-export const BAND = 'Discovered critical vulnerabilities for NASA · WHO · Harvard University · Adidas'
 
 export type GroupId = 'profile' | 'work' | 'more'
 export const GROUPS: { id: GroupId; title: string }[] = [
@@ -35,9 +32,9 @@ export const GROUPS: { id: GroupId; title: string }[] = [
 export type Page = { slug: string; group: GroupId; title: string; description: string }
 
 export const PAGES: Page[] = [
-  { slug: 'about', group: 'profile', title: 'About', description: 'Security researcher and B.Tech Computer Science student. I find how systems break, and help make them secure.' },
+  { slug: 'about', group: 'profile', title: 'About', description: 'Final-year Computer Science student, full-stack developer and application security researcher.' },
   { slug: 'research', group: 'work', title: 'Research', description: 'Publicly registered vulnerabilities, vendor credits and halls of fame from my research.' },
-  { slug: 'projects', group: 'work', title: 'Projects', description: 'Featured work, from an agentic AI IoT firewall to a 100kV Marx generator.' },
+  { slug: 'projects', group: 'work', title: 'Projects', description: 'Featured work, from a local IoT security appliance to a 100kV Marx generator.' },
   { slug: 'experience', group: 'work', title: 'Experience', description: 'Where I have built and broken things for a living, and the credentials behind it.' },
   { slug: 'media', group: 'more', title: 'Media', description: 'Hackathons, team wins and prize distributions, and the videos and articles where I share my research.' },
 ]
@@ -59,15 +56,18 @@ export const pathOf = (p: Page) => `/${p.slug}`
 // ── About ──
 
 export const ABOUT = [
-  "I'm a Security Researcher and B.Tech Computer Science student at Pimpri Chinchwad University. I enjoy finding security flaws, understanding how systems break, and helping make them more secure.",
-  'My research has been recognized by organizations including NASA, WHO, Harvard University, and Eduplus. My published CVE credits include **CVE-2025-61148** (EduplusCampus) and **CVE-2026-141297** (Postiz).',
-  "Beyond cybersecurity, I love building things from custom hardware projects to security-focused software. Whether it's experimenting with hardware resilience or creating secure data-wiping solutions, I'm always looking for new ways to learn and solve real-world problems.",
+  "I'm a final-year Computer Science student at Pimpri Chinchwad University (CGPA 9.0+) and a full-stack developer who builds secure web and mobile systems.",
+  'As an application security researcher I hold two assigned CVEs, **CVE-2025-61148** and **CVE-2026-35678**, and acknowledgments from NASA, WHO, NFL, Mercedes-Benz, LG and Eduplus.',
+  'At Fiinny I designed the architecture of a multi-seller marketplace and shipped backend-verified payments, order recovery and fulfillment workflows. Outside work I build security tools, from a local IoT security appliance to an auditable data-wiping tool.',
 ]
 
 export const ARSENAL = [
-  { title: 'Offensive security', items: ['Pentesting', 'Web Security', 'Burp Suite', 'Metasploit', 'OWASP Top 10'] },
-  { title: 'Secure engineering', items: ['Secure Code Review', 'Threat Modeling', 'API Security', 'DevSecOps'] },
-  { title: 'Systems', items: ['Networking Protocols', 'MITRE ATT&CK', 'Scripting', 'Automation'] },
+  { title: 'Application security', items: ['OWASP Top 10', 'Secure code review', 'SAST / DAST', 'Threat modeling (STRIDE)', 'CVSS scoring', 'Responsible disclosure'] },
+  { title: 'Security tools', items: ['Burp Suite', 'OWASP ZAP', 'Nmap', 'Metasploit', 'Wireshark', 'Nessus'] },
+  { title: 'Engineering', items: ['Python', 'JavaScript', 'SQL', 'FastAPI', 'Next.js', 'Flutter', 'Firebase', 'Docker', 'Redis'] },
+  { title: 'Web & API', items: ['REST APIs', 'Auth & authorization', 'Input validation', 'TLS', 'SQLi / XSS defense'] },
+  { title: 'Infrastructure', items: ['Linux', 'Windows', 'CI/CD security', 'eBPF / nftables', 'Google Cloud'] },
+  { title: 'AI', items: ['AI-assisted security research', 'Agentic AI workflows', 'LLM automation', 'Deep learning', 'Explainable AI'] },
 ]
 
 export const TOOLS = [
@@ -84,13 +84,21 @@ export const LETTERS = [
   { org: 'NASA', title: 'NASA Appreciation Letter', src: '/assets/appriciation-letter/appriciation-from-nasa.png' },
 ]
 
+export const EDUCATION = {
+  school: 'Pimpri Chinchwad University',
+  where: 'Vadgaon, Pune',
+  degree: 'B.Tech in Computer Science & Engineering',
+  date: 'Sep 2023 – Present',
+  grade: 'CGPA 9.0+',
+}
+
 // ── Impact ──
 
 export const STATS = [
-  { fig: 'Fig 0.1', stat: '2', title: 'Published CVEs', body: 'CVE-2025-61148 in a university ERP platform and CVE-2026-141297 in Postiz.' },
+  { fig: 'Fig 0.1', stat: '2', title: 'Assigned CVEs', body: 'CVE-2025-61148 in a university ERP platform and CVE-2026-35678, both web and API authorization issues.' },
   { fig: 'Fig 0.2', stat: '100+', title: 'Organizations secured', body: 'Vulnerabilities found and responsibly disclosed across education, government and industry.' },
   { fig: 'Fig 0.3', stat: '150+', title: 'Institutions protected by one CVE', body: 'One zero-day in a city-wide education ERP, coordinated with the vendor until a patch shipped.' },
-  { fig: 'Fig 0.4', stat: '99.35%', title: 'DDoS detection accuracy', body: 'A hybrid ML and deep learning framework for low- and high-rate DDoS attacks.' },
+  { fig: 'Fig 0.4', stat: '0.983', title: 'ROC-AUC on held-out IoT devices', body: 'The SENTINEL anomaly detector, evaluated offline on N-BaIoT devices it never saw in training.' },
 ]
 
 export const ORGS = [
@@ -115,10 +123,10 @@ export const ADVISORIES: Advisory[] = [
   },
   {
     id: 'CVE-2026-35678',
-    severity: 'Reserved',
-    title: 'Coordinated Disclosure in Progress',
-    body: 'My second registered CVE. Technical details are withheld while the vendor completes remediation — the full advisory and write-up will be published once coordinated disclosure concludes.',
-    tags: ['Under Embargo', 'Responsible Disclosure', 'Write-up Coming Soon'],
+    title: 'Web and API Authorization Issue',
+    body: 'My second CVE, assigned by MITRE in April 2026 after coordinated disclosure of an authorization flaw. A full write-up will follow once the vendor is done remediating.',
+    tags: ['Authorization', 'Coordinated Disclosure', 'Write-up Coming Soon'],
+    link: { label: 'View CVE record', href: 'https://www.cve.org/CVERecord?id=CVE-2026-35678' },
   },
   {
     id: 'CVE-2026-141297',
@@ -141,33 +149,44 @@ export const ADVISORIES: Advisory[] = [
 ]
 
 export const HALL_OF_FAME: { name: string; href?: string }[] = [
-  { name: 'Arçelik Global Hall of Fame 2026', href: 'https://www.arcelikglobal.com/en/vulnerability-disclosure-hall-of-fame/2026-vulnerability-disclosure-hall-of-fame/' },
-  { name: 'Utrecht University Hall of Fame', href: 'https://www.uu.nl/organisatie/it/hall-of-fame-verantwoorde-openbaarmaking' },
   { name: 'NASA Hall of Fame' },
   { name: 'WHO Recognition' },
+  { name: 'Mercedes-Benz' },
+  { name: 'LG Electronics: letters of appreciation' },
+  { name: 'NFL' },
+  { name: 'Leiden University: letter of appreciation' },
+  { name: 'Arçelik Global Hall of Fame 2026', href: 'https://www.arcelikglobal.com/en/vulnerability-disclosure-hall-of-fame/2026-vulnerability-disclosure-hall-of-fame/' },
+  { name: 'Utrecht University Hall of Fame', href: 'https://www.uu.nl/organisatie/it/hall-of-fame-verantwoorde-openbaarmaking' },
+  { name: 'Kahf VDP: certificate of recognition' },
   { name: 'Harvard University' },
   { name: 'Adidas' },
-  { name: 'NFL' },
   { name: 'Eduplus' },
 ]
 
 // ── Projects ──
 
-export const PROJECTS = [
+export type Project = { name: string; date: string; sub: string; body: string; tech: string[]; active?: boolean; links?: { label: string; href: string }[] }
+
+export const PROJECTS: Project[] = [
   {
     name: 'SENTINEL',
-    date: 'April 2026 – Present',
-    sub: 'Agentic AI IoT Security System',
-    body: 'A consumer-grade, plug-and-play network security appliance powered by a multi-agent AI system. It sits inline between the router and home network to automatically discover IoT devices, detect anomalies using an LSTM model, classify threats via a local LLM mapped to MITRE ATT&CK, deploy honeypots to trap attackers, and enforce firewall rules in real time. Designed to run entirely on a Raspberry Pi 5 with no cloud dependency.',
-    tech: ['Python', 'LangGraph', 'Gemma 4', 'LSTM', 'eBPF / XDP', 'FastAPI', 'Next.js', 'MITRE ATT&CK'],
+    date: 'Jan 2026 – Present',
+    sub: 'Local IoT Security Appliance',
+    body: 'An IoT monitoring system that sits between the router and the home network for device discovery, anomaly detection and real-time dashboard alerts. Packet capture and device fingerprinting feed a FastAPI backend, which streams events to a React dashboard over WebSockets. The anomaly detector reached 0.983 ROC-AUC on held-out N-BaIoT devices (an offline dataset result). It runs locally, with no cloud.',
+    tech: ['Python', 'FastAPI', 'React', 'WebSockets', 'Redis', 'SQLite', 'Docker', 'LSTM', 'nftables'],
     active: true,
+    links: [
+      { label: 'Source on GitHub', href: 'https://github.com/sharma19d/SENTINAL' },
+      { label: 'Evaluation results', href: 'https://github.com/sharma19d/SENTINAL/blob/main/research/results/summary_models.json' },
+    ],
   },
   {
     name: 'Destroyer Project',
     date: 'Aug 2025 – Jan 2026',
-    sub: 'Secure Data Wiping for Trustworthy IT Asset Recycling',
-    body: 'Engineered a cross-platform data destruction software for Linux and Windows using Python and Flask, featuring a REST API, interactive CLI, and an asynchronous wipe engine supporting multiple erasure standards.',
-    tech: ['Python', 'Flask', 'REST API'],
+    sub: 'Secure Data Wiping for IT Asset Recycling',
+    body: 'A Windows and Linux data-erasure tool with a REST API, an interactive CLI and an asynchronous wipe engine. Device selection, wipe execution and report generation are kept separate, and every wipe produces an auditable PDF report with a QR code and SHA-256 log hashes for verification.',
+    tech: ['Python', 'Flask', 'ReportLab', 'REST API'],
+    links: [{ label: 'Source on GitHub', href: 'https://github.com/sharma19d/DESTROYER3' }],
   },
   {
     name: 'DDoS Detection ML Model',
@@ -193,12 +212,20 @@ export const EXPERIENCE = [
     company: 'Fiinny (Remote)',
     date: 'May 2026 – Present',
     points: [
-      'Designing and developing secure backend systems and RESTful APIs, implementing robust authentication and input validation to mitigate OWASP Top 10 risks.',
-      'Contributing to frontend/UI development with an emphasis on preventing client-side vulnerabilities like XSS, CSRF, and open redirects.',
-      'Identifying, debugging, and patching security and performance bottlenecks across the full technology stack.',
-      'Refactoring code to improve database query safety, system performance, scalability, and general code quality.',
-      'Participating in secure application deployment processes, emphasizing safe secret management, HTTPS configurations, and container hardening.',
-      'Developing secure mobile elements using Flutter, ensuring encrypted local storage and safe API communication.',
+      "Designed KrishiDukan's web and mobile architecture and built the Flutter app for the multi-seller marketplace.",
+      'Verified Razorpay payments on the backend and recovered orders when customers closed checkout, while deduplicating repeat payment events and keeping orders and invoices in sync across mobile and web.',
+      'Compared Shiprocket and Delhivery rates, rerouted orders on seller rejection, and triggered refunds when no seller could fulfill within 24 hours. Cached frequent reads to cut repeat Firestore queries.',
+      'Automated seller payouts with Razorpay Route and built field-sales features for visits, attendance, expenses and reporting.',
+      'Stack: Flutter, Next.js, Firebase, Firestore, Cloud Functions, Razorpay.',
+    ],
+  },
+  {
+    role: 'Independent Security Researcher',
+    company: 'Security research (Remote)',
+    date: 'Jan 2025 – Present',
+    points: [
+      'Coordinated disclosure of web and API authorization issues, including CVE-2025-61148 and CVE-2026-35678.',
+      'Acknowledged by NASA, WHO, NFL, Mercedes-Benz, LG and Eduplus, with letters of appreciation from NASA, LG and Leiden University.',
     ],
   },
   {
@@ -222,6 +249,8 @@ export const CERTIFICATIONS = [
     href: 'https://candidate.speedexam.net/certificate.aspx?SSTATE=am4131EniU8ntjp4bO5mXb/M8HhJHdrnS96Lg/kcfcjl+uYJIC7uX45KD6lIjemaivk5fncuA7FcFKwrO+1uLyP2P2KM6SYe2guHzZKg9Qo=',
   },
   { name: 'Certified Web Security Expert', issuer: 'Hackviser', href: 'https://hackviser.com/verify?id=HV-CWSE-1LOG661I' },
+  { name: 'Certified Associate Penetration Tester', issuer: 'Hackviser', href: 'https://hackviser.com/verify?id=HV-CAPT-ZJOJT9J5' },
+  { name: 'Offensive Penetration Testing', issuer: 'Cybrary', href: 'https://app.cybrary.it/courses/api/certificate/CC-9c876a75-a5d1-4948-a96c-93955505b49e/view' },
   { name: 'Google Cybersecurity Specialization', issuer: 'Google / Coursera', href: 'https://www.coursera.org/account/accomplishments/specialization/certificate/PELSAU92G4DE' },
   {
     name: 'Master Cybersecurity Management',
@@ -284,7 +313,7 @@ export const ARTICLES = [
 
 export const LANDING = {
   set: { title: 'The record.', description: 'Every highlight is live: press, drag and open them. Each one leads to the full story.' },
-  proof: ['CVE-2025-61148', 'CVE-2026-141297', 'NASA Hall of Fame', 'WHO', 'Harvard'],
+  proof: ['CVE-2025-61148', 'CVE-2026-35678', 'NASA Hall of Fame', 'WHO', 'Mercedes-Benz'],
   contact: {
     title: 'Ready to secure your infrastructure?',
     description: "I'm always open to discussing web security, penetration testing, or unique project opportunities.",
@@ -296,14 +325,14 @@ export const NOW = {
   label: 'Now at Fiinny',
   title: 'Full Stack Developer Intern',
   where: 'Fiinny · Remote · May 2026 – Present',
-  points: ['Secure backend systems and RESTful APIs', 'Client-side hardening: XSS, CSRF, open redirects', 'Secure deployment, secrets and container hardening'],
+  points: ['Architecture and Flutter app for the KrishiDukan marketplace', 'Backend-verified Razorpay payments and order recovery', 'Fulfillment routing, refunds and automated seller payouts'],
 }
 
 export const WHOAMI = `const vinay = {
-  role: 'Application Security Engineer',
-  focus: ['VAPT', 'API Security', 'Secure Code Review'],
-  cves: ['CVE-2025-61148', 'CVE-2026-141297'],
-  recognizedBy: ['NASA', 'WHO', 'Harvard University'],
+  role: 'Software Engineer, Security',
+  focus: ['AppSec', 'API Security', 'Full-stack'],
+  cves: ['CVE-2025-61148', 'CVE-2026-35678'],
+  recognizedBy: ['NASA', 'WHO', 'Mercedes-Benz', 'LG'],
   openTo: 'security research & collaborations',
 }
 

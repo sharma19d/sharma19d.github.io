@@ -2,7 +2,7 @@ import { Fragment, type CSSProperties, type ReactNode } from 'react'
 
 import { Badge } from '@/components/ui/badge'
 
-import { BAND, GROUPS, PAGES, PERSON, pathOf } from './content'
+import { GROUPS, PAGES, PERSON, pathOf } from './content'
 import { Link } from './router'
 import { useTheme, turnTheme, warmTheme } from './theme'
 
@@ -113,60 +113,6 @@ export function Stage({ children, className = '' }: { children: ReactNode; class
 /** Small mono label: "01", "Fig 0.2". */
 export function Eyebrow({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <p className={`font-mono text-caption text-muted-foreground ${className}`}>{children}</p>
-}
-
-// ── The band above the header (landing page only) ──
-
-const UNITS = 6
-const LAYERS = [0.5, 1, 2, 4, 8]
-
-function EdgeBlur({ side }: { side: 'left' | 'right' }) {
-  const angle = side === 'left' ? 270 : 90
-  const slice = 100 / (LAYERS.length + 1)
-  return (
-    <span aria-hidden className={`band-blur pointer-events-none absolute inset-y-0 w-(--edge) ${side === 'left' ? 'left-0' : 'right-0'}`}>
-      {LAYERS.map((px, i) => {
-        const stops = [0, 1, 1, 0].map((alpha, j) => `rgb(0 0 0 / ${alpha}) ${(i + j) * slice}%`).join(', ')
-        const mask = `linear-gradient(${angle}deg, ${stops})`
-        return <span key={px} className="absolute inset-0" style={{ maskImage: mask, WebkitMaskImage: mask, backdropFilter: `blur(${px}px)`, WebkitBackdropFilter: `blur(${px}px)` }} />
-      })}
-    </span>
-  )
-}
-
-/** One line running leftwards without end, blurring out at both ends; it pauses under the pointer. */
-export function Band() {
-  const half = Array.from({ length: UNITS }, (_, i) => (
-    <span key={i} className="flex shrink-0 items-center">
-      <span className="px-4">{BAND}</span>
-      <i className="size-1 shrink-0 rounded-full bg-faint" />
-    </span>
-  ))
-  return (
-    <div className="relative z-[41] border-b border-rail">
-      <div className={column}>
-        <Rivets at={['bl', 'br']} />
-        <Link
-          to="/research#halls-of-fame"
-          data-sweep-above=""
-          className="band relative flex h-(--band) items-center overflow-hidden text-caption font-medium whitespace-nowrap text-foreground -outline-offset-2 [--edge:3rem] sm:[--edge:5rem]"
-        >
-          <span className="sr-only">{BAND}</span>
-          <span aria-hidden className="band-window flex w-full overflow-hidden">
-            <span className="band-track flex w-max min-w-[200%] shrink-0">
-              <span className="flex flex-[1_0_auto] items-center justify-around">{half}</span>
-              <span className="flex flex-[1_0_auto] items-center justify-around">{half}</span>
-            </span>
-          </span>
-          <span aria-hidden className="band-still w-full items-center justify-center">
-            {BAND}
-          </span>
-          <EdgeBlur side="left" />
-          <EdgeBlur side="right" />
-        </Link>
-      </div>
-    </div>
-  )
 }
 
 // ── Footer ──

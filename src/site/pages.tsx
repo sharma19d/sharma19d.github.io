@@ -10,6 +10,7 @@ import {
   ABOUT,
   ADVISORIES,
   ARSENAL,
+  EDUCATION,
   ARTICLES,
   CERTIFICATIONS,
   EXPERIENCE,
@@ -77,7 +78,7 @@ export function AboutPage() {
   return (
     <DocArticle
       page={pageBySlug('about')!}
-      toc={['Profile', 'Toolkit', 'Technical arsenal', 'In numbers', 'Letters of appreciation']}
+      toc={['Profile', 'Education', 'Toolkit', 'Skills', 'In numbers', 'Letters of appreciation']}
       actions={
         <>
           <CvAction />
@@ -111,6 +112,16 @@ export function AboutPage() {
           ))}
         </div>
       </div>
+      <H2>Education</H2>
+      <div className="flex flex-col gap-1 rounded-xl border border-border p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <p className="text-body font-medium text-foreground">{EDUCATION.school}</p>
+          <p className="font-mono text-caption text-faint">{EDUCATION.date}</p>
+        </div>
+        <p className="text-body-sm text-muted-foreground">
+          {EDUCATION.degree} · {EDUCATION.grade} · {EDUCATION.where}
+        </p>
+      </div>
       <H2>Toolkit</H2>
       <ul className="-mr-px -mb-px grid grid-cols-2 overflow-hidden rounded-xl border border-border sm:grid-cols-5">
         {TOOLS.map((t) => (
@@ -120,7 +131,7 @@ export function AboutPage() {
           </li>
         ))}
       </ul>
-      <H2>Technical arsenal</H2>
+      <H2>Skills</H2>
       <P>Tools and practices used to find, validate and remediate security risks.</P>
       <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3">
         {ARSENAL.map((g) => (
@@ -260,6 +271,15 @@ export function ProjectsPage() {
           <p className="text-body font-medium text-foreground">{p.sub}</p>
           <P>{p.body}</P>
           <Tags items={p.tech} />
+          {p.links && (
+            <p className="flex flex-wrap gap-x-5 gap-y-2 text-ui">
+              {p.links.map((l) => (
+                <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="font-medium text-foreground underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-foreground">
+                  {l.label} ↗
+                </a>
+              ))}
+            </p>
+          )}
         </section>
       ))}
     </DocArticle>

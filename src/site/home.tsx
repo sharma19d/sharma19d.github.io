@@ -62,7 +62,7 @@ export function Home() {
       {/* ── Hero: one promise, then the glass ── */}
       <section className="relative overflow-hidden">
         <div className={`${column} bg-background`}>
-          <div className="relative flex min-h-[max(640px,calc(100svh-var(--band,0px)))] flex-col items-center justify-center px-4 pt-28 pb-16 text-center sm:px-5 sm:pt-28 sm:pb-20">
+          <div className="relative flex min-h-[max(640px,100svh)] flex-col items-center justify-center px-4 pt-28 pb-16 text-center sm:px-5 sm:pt-28 sm:pb-20">
             <div className="enter mb-8" style={at(0.2, '12px')}>
               <LetterStack />
               <p className="mt-4 font-mono text-caption text-faint">Letters of appreciation · NASA · LG · Leiden</p>
