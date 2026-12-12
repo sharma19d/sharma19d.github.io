@@ -34,7 +34,7 @@ import { GlassSearch, type GlassSearchLayer } from '@/components/liquid-glass/gl
 import { GlassSelect } from '@/components/liquid-glass/glass-select'
 import { createToaster } from '@/components/liquid-glass/glass-toast'
 
-import { GitHubMark, LinkedInMark } from './chrome'
+import { GitHubMark, LinkedInMark, XMark } from './chrome'
 import { ADVISORIES, ARTICLES, CERTIFICATIONS, FIINNY_SECTION, GALLERY, HALL_OF_FAME, NOW, PAGES, PERSON, PROJECTS, STATS, VIDEOS, pathOf } from './content'
 import { Link, navigate } from './router'
 
@@ -386,6 +386,9 @@ export function ConnectDemo() {
           </GlassButtonGroupItem>
         </GlassButtonGroup>
         <GlassButtonGroup material="clear">
+          <GlassButtonGroupItem reveal="X" onClick={() => open(PERSON.x)}>
+            <XMark className="size-[15px]" />
+          </GlassButtonGroupItem>
           <GlassButtonGroupItem reveal="Medium" onClick={() => open(PERSON.medium)}>
             <HugeiconsIcon icon={News01Icon} />
           </GlassButtonGroupItem>
@@ -556,7 +559,7 @@ export function Showcase() {
       <Tile grid title="Resume" signature="My CV and LinkedIn profile, a press away." to={PERSON.cv}>
         <ResumeDemo />
       </Tile>
-      <Tile grid title="Connect" signature="LinkedIn, GitHub, Medium, YouTube, or straight to my inbox." to={PERSON.linkedin}>
+      <Tile grid title="Connect" signature="LinkedIn, GitHub, X, Medium, YouTube, or straight to my inbox." to={PERSON.linkedin}>
         <ConnectDemo />
       </Tile>
       <Tile grid title="Copy my email" signature={PERSON.email} to={`mailto:${PERSON.email}`}>

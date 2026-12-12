@@ -15,7 +15,7 @@ import {
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { cn } from '@/lib/utils'
 
-import { GitHubMark, LinkedInMark, Rivets, Wordmark, column } from './chrome'
+import { GitHubMark, LinkedInMark, XMark, Rivets, Wordmark, column } from './chrome'
 import { GROUPS, PAGES, PERSON, pathOf } from './content'
 import { Link, usePath } from './router'
 import { turnTheme, useTheme, warmTheme } from './theme'
@@ -46,6 +46,11 @@ function Socials() {
       <Button asChild variant="ghost" size="icon" className="max-sm:hidden">
         <a href={PERSON.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
           <LinkedInMark className="size-[15px]" />
+        </a>
+      </Button>
+      <Button asChild variant="ghost" size="icon" className="max-sm:hidden">
+        <a href={PERSON.x} target="_blank" rel="noreferrer" aria-label={`X, @${PERSON.xUser}`}>
+          <XMark className="size-[14px]" />
         </a>
       </Button>
       <Button asChild variant="ghost" size="icon" className="w-auto gap-1.5 px-2.5">
@@ -252,6 +257,17 @@ function MobileMenu() {
               <a href={PERSON.cv} download className={row}>
                 Download CV
                 <span className="font-mono text-micro text-muted-foreground">PDF</span>
+              </a>
+            </div>
+            <div className="flex flex-col">
+              <p className={group}>Elsewhere</p>
+              <a href={PERSON.linkedin} target="_blank" rel="noreferrer" className={row}>
+                LinkedIn
+                <LinkedInMark className="size-[14px] text-muted-foreground" />
+              </a>
+              <a href={PERSON.x} target="_blank" rel="noreferrer" className={row}>
+                X
+                <span className="font-mono text-micro text-muted-foreground">@{PERSON.xUser}</span>
               </a>
             </div>
           </nav>

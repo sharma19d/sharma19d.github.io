@@ -82,7 +82,7 @@ const person = {
   email: `mailto:${PERSON.email}`,
   worksFor: { '@type': 'Organization', name: 'Fiinny' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: EDUCATION.school },
-  sameAs: [PERSON.linkedin, PERSON.github, PERSON.medium],
+  sameAs: [PERSON.linkedin, PERSON.github, PERSON.x, PERSON.medium],
   knowsAbout: [
     'Application Security',
     'Web Security',
@@ -141,6 +141,8 @@ export function headTags(meta: Meta, { noindex = false } = {}) {
     `<meta property="og:image:alt" content="${esc(OG_IMAGE.alt)}" />`,
     meta.path === '/' ? `<meta property="profile:first_name" content="Vinay" />\n<meta property="profile:last_name" content="Sharma" />` : '',
     `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:site" content="@${PERSON.xUser}" />`,
+    `<meta name="twitter:creator" content="@${PERSON.xUser}" />`,
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
     `<meta name="twitter:image" content="${OG_IMAGE.src}" />`,
@@ -158,7 +160,7 @@ const a = (href: string, text: string) => `<a href="${esc(href)}"${href.startsWi
 const ul = (items: string[]) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`
 
 const NAV = `<nav aria-label="Pages">${ul([a('/', 'Home'), ...PAGES.map((p) => a(`/${p.slug}`, p.title))])}</nav>`
-const CONTACT = `<p>${a(`mailto:${PERSON.email}`, PERSON.email)} · ${a(PERSON.linkedin, 'LinkedIn')} · ${a(PERSON.github, 'GitHub')} · ${a(PERSON.medium, 'Medium')} · ${a(PERSON.cv, 'Resume (PDF)')}</p>`
+const CONTACT = `<p>${a(`mailto:${PERSON.email}`, PERSON.email)} · ${a(PERSON.linkedin, 'LinkedIn')} · ${a(PERSON.github, 'GitHub')} · ${a(PERSON.x, 'X')} · ${a(PERSON.medium, 'Medium')} · ${a(PERSON.cv, 'Resume (PDF)')}</p>`
 
 const advisories = () =>
   ADVISORIES.map((x) => `<h3>${esc(x.id)}: ${esc(x.title)}</h3><p>${esc(x.body)}</p>${x.link ? `<p>${a(x.link.href, x.link.label)}</p>` : ''}`).join('')

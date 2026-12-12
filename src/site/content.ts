@@ -10,6 +10,8 @@ export const PERSON = {
   linkedin: 'https://linkedin.com/in/vinay19d/',
   github: 'https://github.com/sharma19d',
   githubUser: 'sharma19d',
+  x: 'https://x.com/vinaysharrna',
+  xUser: 'vinaysharrna',
   medium: 'https://medium.com/@Charon19d',
   youtube: 'https://www.youtube.com/watch?v=BRxCueP1lj0',
 }

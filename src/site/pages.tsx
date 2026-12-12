@@ -5,7 +5,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { GlassButton } from '@/components/liquid-glass'
 import { Badge } from '@/components/ui/badge'
 
-import { GitHubMark, Inline, LinkedInMark } from './chrome'
+import { GitHubMark, Inline, LinkedInMark, XMark } from './chrome'
 import {
   ABOUT,
   ADVISORIES,
@@ -90,6 +90,9 @@ export function AboutPage() {
           </Action>
           <Action href={PERSON.github} icon={<GitHubMark className="size-3.5" />}>
             GitHub
+          </Action>
+          <Action href={PERSON.x} icon={<XMark className="size-3" />}>
+            X
           </Action>
         </>
       }
