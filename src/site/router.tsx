@@ -20,11 +20,22 @@ export function usePath() {
   )
 }
 
+/** Scrolls to the element with this id and rings it briefly, so the eye lands on it. */
+export function reveal(id: string, behavior: ScrollBehavior = 'smooth') {
+  const el = document.getElementById(id)
+  if (!el) return false
+  el.scrollIntoView({ behavior, block: 'start' })
+  if (el.tagName !== 'H2' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.animate([{ boxShadow: '0 0 0 2px var(--ring)' }, { boxShadow: '0 0 0 2px var(--ring)', offset: 0.6 }, { boxShadow: '0 0 0 2px transparent' }], { duration: 1800, easing: 'ease-out' })
+  }
+  return true
+}
+
 /** Goes to `to`. `sync` renders the new page before returning (inside a view transition). */
 export function navigate(to: string, { sync = false }: { sync?: boolean } = {}) {
   const [path, hash] = to.split('#')
   if (path === read() && hash) {
-    document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' })
+    reveal(hash)
     history.replaceState(null, '', to)
     return
   }
@@ -32,7 +43,7 @@ export function navigate(to: string, { sync = false }: { sync?: boolean } = {}) 
   const run = () => listeners.forEach((l) => l())
   if (sync) flushSync(run)
   else run()
-  if (hash) requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView())
+  if (hash) requestAnimationFrame(() => reveal(hash, 'auto'))
   else window.scrollTo(0, 0)
 }
 

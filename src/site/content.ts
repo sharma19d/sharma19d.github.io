@@ -330,6 +330,9 @@ export const ARTICLES = [
 
 // ── Landing ──
 
+/** The id of an advisory's card on the Research page: CVE-2026-149994 → cve-2026-149994. */
+export const advisoryAnchor = (id: string) => id.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
 /** Every CVE credited to me, newest last. */
 export const CVES = ['CVE-2025-61148', 'CVE-2026-35678', 'CVE-2026-141297', 'CVE-2026-149994']
 

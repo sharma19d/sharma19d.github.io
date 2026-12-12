@@ -6,6 +6,7 @@ import { GlassButton } from '@/components/liquid-glass'
 import { Badge } from '@/components/ui/badge'
 
 import { GitHubMark, Inline, LinkedInMark, XMark } from './chrome'
+import { Link } from './router'
 import {
   ABOUT,
   ADVISORIES,
@@ -24,8 +25,7 @@ import {
   STATS,
   TOOLS,
   VIDEOS,
-  pageBySlug,
-} from './content'
+  pageBySlug, advisoryAnchor } from './content'
 import { Action, DocArticle, H2, P, Preview } from './doc-page'
 import { CertDemo, CveDemo, FameDemo, GalleryDemo, Grid, ImpactDemo, NowDemo, ProjectsDemo, SearchDemo } from './showcase'
 
@@ -178,8 +178,10 @@ export function AboutPage() {
       </div>
       <ul className="-mr-px -mb-px grid grid-cols-2 overflow-hidden rounded-xl border border-border sm:grid-cols-4">
         {ORGS.map((o) => (
-          <li key={o.name} className="flex h-24 items-center justify-center border-r border-b border-border px-4">
-            <img src={o.src} alt={o.name} className="max-h-10 max-w-[110px] object-contain dark:invert-[0.9] dark:hue-rotate-180" />
+          <li key={o.name} className="border-r border-b border-border">
+            <Link to="/research#halls-of-fame" aria-label={`${o.name}: halls of fame`} className="flex h-24 items-center justify-center px-4 transition-colors hover:bg-muted/60">
+              <img src={o.src} alt={o.name} className="max-h-10 max-w-[110px] object-contain dark:invert-[0.9] dark:hue-rotate-180" />
+            </Link>
           </li>
         ))}
       </ul>
@@ -196,7 +198,7 @@ export function ResearchPage() {
   const cves = ADVISORIES.filter((a) => a.id.startsWith('CVE'))
   const credits = ADVISORIES.filter((a) => !a.id.startsWith('CVE'))
   const item = (a: (typeof ADVISORIES)[number]) => (
-    <div key={a.id} className={`${card} flex flex-col gap-3`}>
+    <div key={a.id} id={advisoryAnchor(a.id)} className={`${card} flex scroll-mt-24 flex-col gap-3`}>
       <div className="flex items-center justify-between gap-3">
         <span className="flex items-center gap-2 font-mono text-ui text-foreground">
           <HugeiconsIcon icon={a.id.startsWith('CVE') ? Bug01Icon : Shield01Icon} aria-hidden className="size-4 text-muted-foreground" />

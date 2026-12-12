@@ -10,7 +10,7 @@ import { Home } from './site/home'
 import { AboutPage, ExperiencePage, MediaPage, ProjectsPage, ResearchPage } from './site/pages'
 import { REDIRECTS } from './site/content'
 import { toaster } from './site/showcase'
-import { Link, navigate, usePath } from './site/router'
+import { Link, navigate, reveal, usePath } from './site/router'
 import { SITE, metaFor } from './seo'
 
 const ROUTES: Record<string, ComponentType> = {
@@ -56,6 +56,15 @@ function NotFound() {
 
 export function App() {
   const path = usePath()
+  // A link opened straight to a section (/research#cve-2026-149994): the page renders after the
+  // browser has looked for the anchor, so look again once it is there.
+  useEffect(() => {
+    const id = decodeURIComponent(location.hash.slice(1))
+    if (!id) return
+    let tries = 0
+    const t = setInterval(() => (reveal(id, 'auto') || ++tries > 20) && clearInterval(t), 100)
+    return () => clearInterval(t)
+  }, [])
   // Old addresses (the ten pages before they became five) land where their content now is.
   const moved = REDIRECTS[path]
   useLayoutEffect(() => {

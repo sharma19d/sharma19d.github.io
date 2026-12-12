@@ -6,7 +6,7 @@ import { useRef } from 'react'
 import { Button } from '@/components/ui/button'
 
 import { Stage, column } from './chrome'
-import { GROUPS, ORGS, PAGES, pathOf, type Page, CVES } from './content'
+import { GROUPS, ORGS, PAGES, pathOf, type Page, CVES, advisoryAnchor } from './content'
 import { Link, usePath } from './router'
 
 /** Heading ids from their text. */
@@ -213,8 +213,10 @@ export function Rail() {
         <BoxHead to="/research#halls-of-fame">Recognized by</BoxHead>
         <ul className="-mr-px -mb-px grid grid-cols-2">
           {ORGS.map((o) => (
-            <li key={o.name} className="flex h-14 items-center justify-center border-r border-b border-border px-3">
-              <img src={o.src} alt={o.name} className="max-h-7 max-w-[72px] object-contain dark:invert-[0.9] dark:hue-rotate-180" />
+            <li key={o.name} className="border-r border-b border-border">
+              <Link to="/research#halls-of-fame" aria-label={`${o.name}: halls of fame`} className="flex h-14 items-center justify-center px-3 transition-colors duration-150 hover:bg-muted/60">
+                <img src={o.src} alt={o.name} className="max-h-7 max-w-[72px] object-contain dark:invert-[0.9] dark:hue-rotate-180" />
+              </Link>
             </li>
           ))}
         </ul>
@@ -223,9 +225,15 @@ export function Rail() {
         <BoxHead to="/research">Published CVEs</BoxHead>
         <ul className="flex flex-col divide-y divide-border font-mono text-micro">
           {CVES.map((c) => (
-            <li key={c} className="flex h-9 items-center gap-2 px-3 text-muted-foreground">
-              <span aria-hidden className="size-1.5 rounded-full bg-kind-removed" />
-              {c}
+            <li key={c}>
+              <Link
+                to={`/research#${advisoryAnchor(c)}`}
+                className="group flex h-9 items-center gap-2 pr-2.5 pl-3 text-muted-foreground transition-colors duration-150 hover:bg-muted/60 hover:text-foreground focus-visible:outline-offset-[-2px]"
+              >
+                <span aria-hidden className="size-1.5 rounded-full bg-kind-removed" />
+                {c}
+                <HugeiconsIcon icon={ArrowRight02Icon} aria-hidden className="ml-auto size-3 text-faint opacity-0 transition-opacity group-hover:opacity-100 group-hover:text-foreground group-focus-visible:opacity-100" />
+              </Link>
             </li>
           ))}
         </ul>

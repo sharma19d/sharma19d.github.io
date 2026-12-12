@@ -81,7 +81,7 @@ export function Home() {
                 return (
                 <li key={p}>
                   <Link
-                    to={cve ? '/research' : '/research#halls-of-fame'}
+                    to={cve ? '/research#published-cves' : '/research#halls-of-fame'}
                     className="press inline-flex h-7 items-center gap-1.5 rounded-full border border-border bg-surface px-3 text-caption text-muted-foreground hover:text-foreground"
                   >
                     <span aria-hidden className={`size-1.5 rounded-full ${cve ? 'bg-kind-removed' : 'bg-kind-new'}`} />
