@@ -35,7 +35,7 @@ import { GlassSelect } from '@/components/liquid-glass/glass-select'
 import { createToaster } from '@/components/liquid-glass/glass-toast'
 
 import { GitHubMark, LinkedInMark } from './chrome'
-import { ADVISORIES, ARTICLES, CERTIFICATIONS, GALLERY, HALL_OF_FAME, NOW, PAGES, PERSON, PROJECTS, STATS, VIDEOS, pathOf } from './content'
+import { ADVISORIES, ARTICLES, CERTIFICATIONS, FIINNY_SECTION, GALLERY, HALL_OF_FAME, NOW, PAGES, PERSON, PROJECTS, STATS, VIDEOS, pathOf } from './content'
 import { Link, navigate } from './router'
 
 /** One toaster for the whole site; <GlassToaster> for it is mounted once in the app. */
@@ -227,8 +227,19 @@ export function CertDemo() {
 
 /** Popover: what I am doing now, unfolding out of its button. */
 export function NowDemo() {
+  const followExperience = useRef(false)
+
   return (
-    <GlassPopover>
+    <GlassPopover
+      onOpenChangeComplete={(open) => {
+        if (open || !followExperience.current) return
+        followExperience.current = false
+        requestAnimationFrame(() => {
+          navigate(NOW.href, { sync: true })
+          document.getElementById(FIINNY_SECTION)?.focus({ preventScroll: true })
+        })
+      }}
+    >
       <GlassPopoverTrigger>
         <span className="size-2 rounded-full bg-[#30d158]" />
         {NOW.label}
@@ -244,7 +255,7 @@ export function NowDemo() {
             </li>
           ))}
         </ul>
-        <GlassPopoverClose className="justify-center" onClick={() => navigate('/experience')}>
+        <GlassPopoverClose onClick={() => { followExperience.current = true }}>
           Full experience
         </GlassPopoverClose>
       </GlassPopoverContent>
@@ -533,7 +544,7 @@ export function Showcase() {
       <Tile grid="h-80" title="Certifications" signature="APIsec, CNSP, Hackviser, Google. Each one verifiable." to="/experience#certifications">
         <CertDemo />
       </Tile>
-      <Tile grid title="Currently" signature="Building secure systems as a full stack intern at Fiinny." to="/experience">
+      <Tile grid title="Currently" signature="Building secure payments and fulfillment systems at Fiinny." to={NOW.href}>
         <NowDemo />
       </Tile>
       <Tile wide title="Gallery" signature="Hackathons, team wins and prize distributions." to="/media">

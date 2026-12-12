@@ -95,9 +95,9 @@ export function DocsShell({ children }: { children: ReactNode }) {
 
 export const h2 = 'scroll-mt-24 pt-10 text-title font-semibold tracking-[-0.02em] text-foreground'
 
-export function H2({ children }: { children: string }) {
+export function H2({ children, tabIndex }: { children: string; tabIndex?: number }) {
   return (
-    <h2 id={anchor(children)} className={h2}>
+    <h2 id={anchor(children)} tabIndex={tabIndex} className={h2}>
       {children}
     </h2>
   )

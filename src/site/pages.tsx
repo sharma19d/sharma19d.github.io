@@ -1,6 +1,6 @@
 import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowRight02Icon, ArrowUpRight01Icon, Award01Icon, Bug01Icon, Download01Icon, PlayIcon, Shield01Icon } from '@hugeicons/core-free-icons'
-import { useState, type ReactNode } from 'react'
+import { Activity01Icon, ApiIcon, ArrowRight02Icon, ArrowUpRight01Icon, Award01Icon, Bug01Icon, Download01Icon, NetworkIcon, PlayIcon, Shield01Icon } from '@hugeicons/core-free-icons'
+import { useEffect, useState, type ReactNode } from 'react'
 
 import { GlassButton } from '@/components/liquid-glass'
 import { Badge } from '@/components/ui/badge'
@@ -17,6 +17,7 @@ import {
   GALLERY,
   HALL_OF_FAME,
   LETTERS,
+  FIINNY_SECTION,
   ORGS,
   PERSON,
   PROJECTS,
@@ -74,6 +75,8 @@ function Letters() {
 
 // ── About: profile, toolkit, numbers, letters ──
 
+const toolIcons = { postman: ApiIcon, nmap: NetworkIcon, wireshark: Activity01Icon }
+
 export function AboutPage() {
   return (
     <DocArticle
@@ -103,7 +106,13 @@ export function AboutPage() {
       </Preview>
       <H2>Profile</H2>
       <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-        <img src={PERSON.photo} alt={PERSON.name} className="size-28 shrink-0 rounded-2xl border border-border bg-muted object-cover" />
+        <img
+          src={PERSON.photo}
+          alt={PERSON.name}
+          width={1200}
+          height={900}
+          className="h-auto w-full max-w-64 shrink-0 rounded-2xl border border-border bg-muted object-cover sm:aspect-square sm:w-40 sm:object-[46%_center]"
+        />
         <div className="flex flex-col gap-4">
           {ABOUT.slice(1).map((p) => (
             <P key={p}>
@@ -123,11 +132,20 @@ export function AboutPage() {
         </p>
       </div>
       <H2>Toolkit</H2>
-      <ul className="-mr-px -mb-px grid grid-cols-2 overflow-hidden rounded-xl border border-border sm:grid-cols-5">
+      <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-background">
         {TOOLS.map((t) => (
-          <li key={t.name} className="flex flex-col items-center gap-2 border-r border-b border-border px-3 py-5">
-            <img src={t.src} alt="" className="size-9 object-contain" />
-            <span className="text-caption text-muted-foreground">{t.name}</span>
+          <li key={t.id} className="flex items-center gap-4 px-4 py-3.5 transition-colors hover:bg-muted/60 sm:px-5">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted">
+              {'src' in t ? (
+                <img src={t.src} alt="" className="size-6 object-contain" />
+              ) : (
+                <HugeiconsIcon icon={toolIcons[t.id]} aria-hidden className="size-5 text-muted-foreground" />
+              )}
+            </span>
+            <div className="min-w-0">
+              <p className="text-body-sm font-medium text-foreground">{t.name}</p>
+              <p className="text-ui leading-relaxed text-muted-foreground">{t.detail}</p>
+            </div>
           </li>
         ))}
       </ul>
@@ -289,6 +307,10 @@ export function ProjectsPage() {
 // ── Experience: roles and certifications ──
 
 export function ExperiencePage() {
+  useEffect(() => {
+    if (window.location.hash === `#${FIINNY_SECTION}`) document.getElementById(FIINNY_SECTION)?.scrollIntoView()
+  }, [])
+
   return (
     <DocArticle page={pageBySlug('experience')!} toc={[...EXPERIENCE.map((e) => company(e.company)), 'Certifications']} actions={<CvAction />}>
       <Preview name="currently.tsx">
@@ -298,17 +320,32 @@ export function ExperiencePage() {
       </Preview>
       {EXPERIENCE.map((e) => (
         <section key={e.role} className="flex flex-col gap-3">
-          <H2>{company(e.company)}</H2>
+          <H2 tabIndex={'work' in e ? -1 : undefined}>{company(e.company)}</H2>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <p className="text-body font-medium text-foreground">{e.role}</p>
             <p className="font-mono text-caption text-faint">{e.date}</p>
           </div>
           <p className="text-body-sm text-muted-foreground">{e.company}</p>
-          <ul className="flex list-disc flex-col gap-2 pl-5 text-body text-muted-foreground marker:text-border-strong">
-            {e.points.map((pt) => (
-              <li key={pt}>{pt}</li>
-            ))}
-          </ul>
+          {'work' in e ? (
+            <>
+              <P>{e.summary}</P>
+              <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
+                {e.work.map(({ title, detail }, index) => (
+                  <div key={title} className={`flex flex-col gap-2 bg-background p-5 ${index === e.work.length - 1 ? 'sm:col-span-2' : ''}`}>
+                    <h3 className="text-body-sm font-medium text-foreground">{title}</h3>
+                    <p className="text-body-sm leading-relaxed text-muted-foreground">{detail}</p>
+                  </div>
+                ))}
+              </div>
+              <Tags items={e.stack} />
+            </>
+          ) : (
+            <ul className="flex list-disc flex-col gap-2 pl-5 text-body text-muted-foreground marker:text-border-strong">
+              {e.points.map((pt) => (
+                <li key={pt}>{pt}</li>
+              ))}
+            </ul>
+          )}
         </section>
       ))}
       <H2>Certifications</H2>

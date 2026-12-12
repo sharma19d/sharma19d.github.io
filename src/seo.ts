@@ -22,22 +22,22 @@ import {
 } from './site/content'
 
 export const SITE = 'https://sharmavinay.me'
-export const OG_IMAGE = { src: `${SITE}/og.png`, width: 1200, height: 630, alt: 'Vinay Sharma, software engineer and security researcher' }
+export const OG_IMAGE = { src: `${SITE}/og.png`, width: 1200, height: 630, alt: 'Vinay Sharma, application security researcher' }
 
 export type Meta = { path: string; title: string; description: string }
 
 const HOME: Meta = {
   path: '/',
-  title: 'Vinay Sharma | Software Engineer & Security Researcher',
+  title: 'Vinay Sharma | Application Security Researcher',
   description:
-    'Vinay Sharma is a software engineer and application security researcher with two CVEs (CVE-2025-61148, CVE-2026-35678), recognized by NASA, WHO, Mercedes-Benz and LG.',
+    'Vinay Sharma is an application security researcher focused on web and API authorization, with two CVEs (CVE-2025-61148, CVE-2026-35678) and acknowledgments from NASA, WHO, Mercedes-Benz and LG.',
 }
 
 const PAGE_META: Record<string, { title: string; description: string }> = {
   about: {
-    title: 'About Vinay Sharma | Software Engineer & Security Researcher',
+    title: 'About Vinay Sharma | Application Security Researcher',
     description:
-      'Final-year Computer Science student at Pimpri Chinchwad University, full-stack developer at Fiinny and application security researcher. Skills, education and letters of appreciation.',
+      'Application security researcher focused on web and API authorization, final-year Computer Science student at Pimpri Chinchwad University and full-stack developer at Fiinny.',
   },
   research: {
     title: 'Security Research & CVEs | Vinay Sharma',
@@ -76,15 +76,17 @@ const person = {
   alternateName: 'Charon19d',
   url: `${SITE}/`,
   image: `${SITE}${PERSON.photo}`,
-  jobTitle: 'Software Engineer, Security',
+  jobTitle: 'Application Security Researcher',
   description:
-    'Software engineer and application security researcher with two assigned CVEs (CVE-2025-61148, CVE-2026-35678) and acknowledgments from NASA, WHO, NFL, Mercedes-Benz, LG and Eduplus.',
+    'Application security researcher focused on web and API authorization and business logic, with two assigned CVEs (CVE-2025-61148, CVE-2026-35678) and acknowledgments from NASA, WHO, NFL, Mercedes-Benz, LG and Eduplus.',
   email: `mailto:${PERSON.email}`,
   worksFor: { '@type': 'Organization', name: 'Fiinny' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: EDUCATION.school },
   sameAs: [PERSON.linkedin, PERSON.github, PERSON.medium],
   knowsAbout: [
     'Application Security',
+    'Web Security',
+    'Authorization and Business Logic Flaws',
     'Penetration Testing',
     'API Security',
     'Secure Code Review',
@@ -165,7 +167,14 @@ const projects = () =>
     (p) =>
       `<h3>${esc(p.name)}: ${esc(p.sub)}</h3><p>${esc(p.date)}</p><p>${esc(p.body)}</p><p>${esc(p.tech.join(', '))}</p>${p.links ? ul(p.links.map((l) => a(l.href, l.label))) : ''}`,
   ).join('')
-const roles = () => EXPERIENCE.map((e) => `<h3>${esc(e.role)}, ${esc(e.company)}</h3><p>${esc(e.date)}</p>${ul(e.points.map(esc))}`).join('')
+const roles = () =>
+  EXPERIENCE.map(
+    (e) =>
+      `<h3>${esc(e.role)}, ${esc(e.company)}</h3><p>${esc(e.date)}</p>` +
+      ('points' in e
+        ? ul(e.points.map(esc))
+        : `<p>${esc(e.summary)}</p>${ul(e.work.map((w) => `<strong>${esc(w.title)}</strong>: ${esc(w.detail)}`))}<p>Stack: ${esc(e.stack.join(', '))}</p>`),
+  ).join('')
 
 const BODIES: Record<string, () => string> = {
   '/': () =>
