@@ -4,11 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script>
-      // Theme before first paint (stored choice, else the system's); the entrance plays once per session.
+      // Theme before first paint: the visitor's stored choice, else light. The entrance plays once per session.
       (function () {
         try {
           var t = localStorage.getItem('vs-theme')
-          if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          if (t !== 'light' && t !== 'dark') t = 'light'
           document.documentElement.setAttribute('data-theme', t)
           document.documentElement.style.colorScheme = t
           document.addEventListener('DOMContentLoaded', function () {
@@ -19,8 +19,7 @@
         } catch (e) {}
       })()
     </script>
-    <meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#08090a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fbfbfc" />
 
     <!-- seo -->
     <title>Vinay Sharma | Software Engineer &amp; Security Researcher</title>
