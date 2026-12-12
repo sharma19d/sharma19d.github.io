@@ -16,7 +16,7 @@ export const PERSON = {
 
 export const HERO = {
   line: 'Vinay Sharma.',
-  subtitle: 'Application security researcher focused on web and API security, responsible disclosure, and building secure systems.',
+  subtitle: 'Software engineer and security researcher. I build secure systems, and break insecure ones.',
   roles: ['Security Engineer', 'Penetration Tester', 'Bug Hunter', 'Builder'],
   slide: 'Slide to explore',
   opening: 'Opening',
@@ -32,7 +32,7 @@ export const GROUPS: { id: GroupId; title: string }[] = [
 export type Page = { slug: string; group: GroupId; title: string; description: string }
 
 export const PAGES: Page[] = [
-  { slug: 'about', group: 'profile', title: 'About', description: 'Application security researcher and final-year Computer Science student.' },
+  { slug: 'about', group: 'profile', title: 'About', description: 'Application Security Engineer and Researcher. Final-year Computer Science student.' },
   { slug: 'research', group: 'work', title: 'Research', description: 'Publicly registered vulnerabilities, vendor credits and halls of fame from my research.' },
   { slug: 'projects', group: 'work', title: 'Projects', description: 'Featured work, from a local IoT security appliance to a 100kV Marx generator.' },
   { slug: 'experience', group: 'work', title: 'Experience', description: 'Where I have built and broken things for a living, and the credentials behind it.' },
