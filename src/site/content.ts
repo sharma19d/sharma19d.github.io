@@ -3,10 +3,10 @@
 export const PERSON = {
   name: 'Vinay Sharma',
   role: 'Security Researcher',
-  title: 'Software Engineer with a Security Focus',
+  title: 'Web & API Security',
   email: 'vinayyssharma17@gmail.com',
   cv: '/assets/ressume/Vinay_Sharma_Resume.pdf',
-  photo: '/personal-photo.png',
+  photo: '/personal-photo.jpg',
   linkedin: 'https://linkedin.com/in/vinay19d/',
   github: 'https://github.com/sharma19d',
   githubUser: 'sharma19d',
@@ -16,7 +16,7 @@ export const PERSON = {
 
 export const HERO = {
   line: 'Vinay Sharma.',
-  subtitle: 'Software engineer and security researcher. I build secure systems, and break insecure ones.',
+  subtitle: 'Application security researcher focused on web and API security, responsible disclosure, and building secure systems.',
   roles: ['Security Engineer', 'Penetration Tester', 'Bug Hunter', 'Builder'],
   slide: 'Slide to explore',
   opening: 'Opening',
@@ -32,7 +32,7 @@ export const GROUPS: { id: GroupId; title: string }[] = [
 export type Page = { slug: string; group: GroupId; title: string; description: string }
 
 export const PAGES: Page[] = [
-  { slug: 'about', group: 'profile', title: 'About', description: 'Final-year Computer Science student, full-stack developer and application security researcher.' },
+  { slug: 'about', group: 'profile', title: 'About', description: 'Application security researcher and final-year Computer Science student.' },
   { slug: 'research', group: 'work', title: 'Research', description: 'Publicly registered vulnerabilities, vendor credits and halls of fame from my research.' },
   { slug: 'projects', group: 'work', title: 'Projects', description: 'Featured work, from a local IoT security appliance to a 100kV Marx generator.' },
   { slug: 'experience', group: 'work', title: 'Experience', description: 'Where I have built and broken things for a living, and the credentials behind it.' },
@@ -56,8 +56,8 @@ export const pathOf = (p: Page) => `/${p.slug}`
 // ── About ──
 
 export const ABOUT = [
-  "I'm a final-year Computer Science student at Pimpri Chinchwad University (CGPA 9.0+) and a full-stack developer who builds secure web and mobile systems.",
-  'As an application security researcher I hold two assigned CVEs, **CVE-2025-61148** and **CVE-2026-35678**, and acknowledgments from NASA, WHO, NFL, Mercedes-Benz, LG and Eduplus.',
+  "I research web and API security, with a focus on authorization and business logic. I'm in my final year of Computer Science at Pimpri Chinchwad University (CGPA 9.0+).",
+  'My disclosures include **CVE-2025-61148** and **CVE-2026-35678**. NASA, WHO, NFL, Mercedes-Benz, LG and Eduplus have acknowledged my research.',
   'At Fiinny I designed the architecture of a multi-seller marketplace and shipped backend-verified payments, order recovery and fulfillment workflows. Outside work I build security tools, from a local IoT security appliance to an auditable data-wiping tool.',
 ]
 
@@ -71,12 +71,12 @@ export const ARSENAL = [
 ]
 
 export const TOOLS = [
-  { name: 'Kali Linux', src: '/assets/tools-logo/Kali-dragon-icon.svg.png' },
-  { name: 'Terminal', src: '/assets/tools-logo/Terminalicon2.png' },
-  { name: 'Burp Suite', src: '/assets/tools-logo/images.png' },
-  { name: 'Postman', src: '/assets/tools-logo/f5f43386-11d9-4978-b8f0-1497a875881e.webp' },
-  { name: 'Metasploit', src: '/assets/tools-logo/metasploit-framework-logo.svg.png' },
-]
+  { id: 'burp', name: 'Burp Suite', detail: 'Inspect HTTP traffic and validate web and API security findings.', src: '/assets/tools-logo/images.png' },
+  { id: 'terminal', name: 'Terminal', detail: 'Inspect logs, test endpoints, and automate routine checks.', src: '/assets/tools-logo/Terminalicon2.png' },
+  { id: 'postman', name: 'Postman', detail: 'Organize API requests and verify authentication and response behavior.' },
+  { id: 'nmap', name: 'Nmap', detail: 'Map hosts, ports, and services during network assessments.' },
+  { id: 'wireshark', name: 'Wireshark', detail: 'Capture and inspect packets when troubleshooting network behavior.' },
+] as const
 
 export const LETTERS = [
   { org: 'University of Leiden', title: 'University of Leiden Appreciation Letter', src: '/assets/appriciation-letter/appreciation_letter_universityleiden.png' },
@@ -206,18 +206,29 @@ export const PROJECTS: Project[] = [
 
 // ── Experience ──
 
-export const EXPERIENCE = [
+type Experience = {
+  role: string
+  company: string
+  date: string
+} & (
+  | { points: string[] }
+  | { summary: string; work: { title: string; detail: string }[]; stack: string[] }
+)
+
+export const EXPERIENCE: Experience[] = [
   {
     role: 'Full Stack Developer Intern',
     company: 'Fiinny (Remote)',
     date: 'May 2026 – Present',
-    points: [
-      "Designed KrishiDukan's web and mobile architecture and built the Flutter app for the multi-seller marketplace.",
-      'Verified Razorpay payments on the backend and recovered orders when customers closed checkout, while deduplicating repeat payment events and keeping orders and invoices in sync across mobile and web.',
-      'Compared Shiprocket and Delhivery rates, rerouted orders on seller rejection, and triggered refunds when no seller could fulfill within 24 hours. Cached frequent reads to cut repeat Firestore queries.',
-      'Automated seller payouts with Razorpay Route and built field-sales features for visits, attendance, expenses and reporting.',
-      'Stack: Flutter, Next.js, Firebase, Firestore, Cloud Functions, Razorpay.',
+    summary: 'Designed the architecture for KrishiDukan, a marketplace for multiple sellers, and built features across its Next.js web app, Flutter app, and Firebase backend.',
+    work: [
+      { title: 'Marketplace and inventory', detail: 'Built seat licensing, stock and discount controls, brand storefronts, map search, and delivery coverage. Kept order and invoice data consistent across web and mobile.' },
+      { title: 'Payments and seller payouts', detail: 'Verified Razorpay payments on the backend, reconciled UPI transactions, and recovered orders when customers left checkout. Handled repeated payment events, refunds, and automated seller payouts through Razorpay Route.' },
+      { title: 'Fulfillment and tracking', detail: 'Compared Shiprocket and Delhivery rates to book shipments, rerouted orders when sellers declined them, and added refunds for orders that could not be fulfilled within 24 hours. Added WhatsApp shipment tracking and a self-delivery fallback.' },
+      { title: 'Retailer and field sales tools', detail: 'Built a retailer portal with invitations, read-only analytics, PDF invoices, and a ledger. Built field sales tools for billing, outstanding dues, GPS visit routes, attendance, expenses, and reporting.' },
+      { title: 'Access control and reliability', detail: 'Strengthened access rules for seller verification and payout records, enforced license checks, and used webhook events to keep order statuses current. Cached frequently accessed data to reduce repeat Firestore reads.' },
     ],
+    stack: ['Next.js', 'Flutter', 'Firebase Auth', 'Firestore', 'Cloud Functions', 'Razorpay', 'Shiprocket', 'Delhivery'],
   },
   {
     role: 'Independent Security Researcher',
@@ -321,16 +332,19 @@ export const LANDING = {
 }
 
 /** What the current role is, for the "Currently" popover. */
+export const FIINNY_SECTION = 'fiinny'
+
 export const NOW = {
   label: 'Now at Fiinny',
+  href: `/experience#${FIINNY_SECTION}`,
   title: 'Full Stack Developer Intern',
   where: 'Fiinny · Remote · May 2026 – Present',
   points: ['Architecture and Flutter app for the KrishiDukan marketplace', 'Backend-verified Razorpay payments and order recovery', 'Fulfillment routing, refunds and automated seller payouts'],
 }
 
 export const WHOAMI = `const vinay = {
-  role: 'Software Engineer, Security',
-  focus: ['AppSec', 'API Security', 'Full-stack'],
+  role: 'Application Security Researcher',
+  focus: ['AppSec', 'API Security', 'Responsible Disclosure'],
   cves: ['CVE-2025-61148', 'CVE-2026-35678'],
   recognizedBy: ['NASA', 'WHO', 'Mercedes-Benz', 'LG'],
   openTo: 'security research & collaborations',

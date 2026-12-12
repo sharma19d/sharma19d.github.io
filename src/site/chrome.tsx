@@ -162,7 +162,7 @@ export function SiteFooter() {
           <Link to="/" aria-label={PERSON.name} className="flex items-center text-foreground">
             <Monogram />
           </Link>
-          <p className="max-w-[30ch] text-ui leading-relaxed text-muted-foreground">{PERSON.title} &amp; {PERSON.role}.</p>
+          <p className="max-w-[30ch] text-ui leading-relaxed text-muted-foreground">{PERSON.role} · {PERSON.title}</p>
           <Badge asChild size="lg" className="press h-7 gap-2 pr-3 pl-2.5 text-caption">
             <a href={PERSON.cv} download>
               <span aria-hidden className="size-1.5 rounded-full bg-kind-new" />
