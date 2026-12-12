@@ -59,7 +59,7 @@ export const pathOf = (p: Page) => `/${p.slug}`
 
 export const ABOUT = [
   "I research web and API security, with a focus on authorization and business logic. I'm in my final year of Computer Science at Pimpri Chinchwad University (CGPA 9.0+).",
-  'My disclosures include **CVE-2025-61148** and **CVE-2026-35678**. NASA, WHO, NFL, Mercedes-Benz, LG and Eduplus have acknowledged my research.',
+  'My disclosures include four CVEs: **CVE-2025-61148**, **CVE-2026-35678**, **CVE-2026-141297** and **CVE-2026-149994**. NASA, WHO, NFL, Mercedes-Benz, LG and Eduplus have acknowledged my research.',
   'At Fiinny I designed the architecture of a multi-seller marketplace and shipped backend-verified payments, order recovery and fulfillment workflows. Outside work I build security tools, from a local IoT security appliance to an auditable data-wiping tool.',
 ]
 
@@ -97,7 +97,7 @@ export const EDUCATION = {
 // ── Impact ──
 
 export const STATS = [
-  { fig: 'Fig 0.1', stat: '2', title: 'Assigned CVEs', body: 'CVE-2025-61148 in a university ERP platform and CVE-2026-35678, both web and API authorization issues.' },
+  { fig: 'Fig 0.1', stat: '4', title: 'Assigned CVEs', body: 'CVE-2025-61148 in a university ERP platform, CVE-2026-35678, CVE-2026-141297 in Postiz and CVE-2026-149994.' },
   { fig: 'Fig 0.2', stat: '100+', title: 'Organizations secured', body: 'Vulnerabilities found and responsibly disclosed across education, government and industry.' },
   { fig: 'Fig 0.3', stat: '150+', title: 'Institutions protected by one CVE', body: 'One zero-day in a city-wide education ERP, coordinated with the vendor until a patch shipped.' },
   { fig: 'Fig 0.4', stat: '0.983', title: 'ROC-AUC on held-out IoT devices', body: 'The SENTINEL anomaly detector, evaluated offline on N-BaIoT devices it never saw in training.' },
@@ -135,6 +135,12 @@ export const ADVISORIES: Advisory[] = [
     title: 'Postiz: AI Image Usage Limits',
     body: 'Credited as the reporter for a flaw in AI image usage limits. Fixed in Postiz v2.26.1.',
     link: { label: 'View CVE record', href: 'https://www.cve.org/CVERecord?id=CVE-2026-141297' },
+  },
+  {
+    id: 'CVE-2026-149994',
+    title: 'Credited Vulnerability Report',
+    body: 'Credited as the reporter on this CVE. The affected product and technical details are on the official record.',
+    link: { label: 'View CVE record', href: 'https://www.cve.org/CVERecord?id=CVE-2026-149994' },
   },
   {
     id: 'PSA-2026-2YC50K',
@@ -237,7 +243,7 @@ export const EXPERIENCE: Experience[] = [
     company: 'Security research (Remote)',
     date: 'Jan 2025 – Present',
     points: [
-      'Coordinated disclosure of web and API authorization issues, including CVE-2025-61148 and CVE-2026-35678.',
+      'Coordinated disclosure of web and API security issues, credited in four CVEs: CVE-2025-61148, CVE-2026-35678, CVE-2026-141297 and CVE-2026-149994.',
       'Acknowledged by NASA, WHO, NFL, Mercedes-Benz, LG and Eduplus, with letters of appreciation from NASA, LG and Leiden University.',
     ],
   },
@@ -324,9 +330,12 @@ export const ARTICLES = [
 
 // ── Landing ──
 
+/** Every CVE credited to me, newest last. */
+export const CVES = ['CVE-2025-61148', 'CVE-2026-35678', 'CVE-2026-141297', 'CVE-2026-149994']
+
 export const LANDING = {
   set: { title: 'The record.', description: 'Every highlight is live: press, drag and open them. Each one leads to the full story.' },
-  proof: ['CVE-2025-61148', 'CVE-2026-35678', 'NASA Hall of Fame', 'WHO', 'Mercedes-Benz'],
+  proof: ['4 CVEs', 'NASA Hall of Fame', 'WHO', 'Mercedes-Benz', 'LG'],
   contact: {
     title: 'Ready to secure your infrastructure?',
     description: "I'm always open to discussing web security, penetration testing, or unique project opportunities.",
@@ -347,7 +356,7 @@ export const NOW = {
 export const WHOAMI = `const vinay = {
   role: 'Application Security Researcher',
   focus: ['AppSec', 'API Security', 'Responsible Disclosure'],
-  cves: ['CVE-2025-61148', 'CVE-2026-35678'],
+  cves: ['CVE-2025-61148', 'CVE-2026-35678', 'CVE-2026-141297', 'CVE-2026-149994'],
   recognizedBy: ['NASA', 'WHO', 'Mercedes-Benz', 'LG'],
   openTo: 'security research & collaborations',
 }

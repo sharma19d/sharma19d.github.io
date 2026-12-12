@@ -76,17 +76,20 @@ export function Home() {
               {HERO.subtitle}
             </p>
             <ul className="enter mt-6 flex max-w-[44rem] flex-wrap justify-center gap-2" style={at(0.68, '12px')}>
-              {LANDING.proof.map((p) => (
+              {LANDING.proof.map((p) => {
+                const cve = /CVE/.test(p)
+                return (
                 <li key={p}>
                   <Link
-                    to={p.startsWith('CVE') ? '/research' : '/research#halls-of-fame'}
+                    to={cve ? '/research' : '/research#halls-of-fame'}
                     className="press inline-flex h-7 items-center gap-1.5 rounded-full border border-border bg-surface px-3 text-caption text-muted-foreground hover:text-foreground"
                   >
-                    <span aria-hidden className={`size-1.5 rounded-full ${p.startsWith('CVE') ? 'bg-kind-removed' : 'bg-kind-new'}`} />
-                    <span className={p.startsWith('CVE') ? 'font-mono' : ''}>{p}</span>
+                    <span aria-hidden className={`size-1.5 rounded-full ${cve ? 'bg-kind-removed' : 'bg-kind-new'}`} />
+                    <span className={p.startsWith('CVE-') ? 'font-mono' : ''}>{p}</span>
                   </Link>
                 </li>
-              ))}
+                )
+              })}
             </ul>
             <div ref={slide} className="enter mt-10 flex w-full justify-center" style={at(0.8, '12px')}>
               <div data-sweep-keep="" className="-mx-20 -mt-12 -mb-28 box-content w-full max-w-sm rounded-[80px] px-20 pt-12 pb-28">

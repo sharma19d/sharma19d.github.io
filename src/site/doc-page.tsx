@@ -6,7 +6,7 @@ import { useRef } from 'react'
 import { Button } from '@/components/ui/button'
 
 import { Stage, column } from './chrome'
-import { GROUPS, ORGS, PAGES, pathOf, type Page } from './content'
+import { GROUPS, ORGS, PAGES, pathOf, type Page, CVES } from './content'
 import { Link, usePath } from './router'
 
 /** Heading ids from their text. */
@@ -222,7 +222,7 @@ export function Rail() {
       <section className="mt-3 overflow-hidden rounded-xl border border-border">
         <BoxHead to="/research">Published CVEs</BoxHead>
         <ul className="flex flex-col divide-y divide-border font-mono text-micro">
-          {['CVE-2025-61148', 'CVE-2026-35678'].map((c) => (
+          {CVES.map((c) => (
             <li key={c} className="flex h-9 items-center gap-2 px-3 text-muted-foreground">
               <span aria-hidden className="size-1.5 rounded-full bg-kind-removed" />
               {c}

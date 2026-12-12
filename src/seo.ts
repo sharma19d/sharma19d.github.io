@@ -30,7 +30,7 @@ const HOME: Meta = {
   path: '/',
   title: 'Vinay Sharma | Application Security Researcher',
   description:
-    'Vinay Sharma is an application security researcher focused on web and API authorization, with two CVEs (CVE-2025-61148, CVE-2026-35678) and acknowledgments from NASA, WHO, Mercedes-Benz and LG.',
+    'Vinay Sharma is an application security researcher focused on web and API authorization, with four CVEs (CVE-2025-61148, CVE-2026-35678, CVE-2026-141297, CVE-2026-149994) and acknowledgments from NASA, WHO, Mercedes-Benz and LG.',
 }
 
 const PAGE_META: Record<string, { title: string; description: string }> = {
@@ -42,7 +42,7 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
   research: {
     title: 'Security Research & CVEs | Vinay Sharma',
     description:
-      'CVE-2025-61148, CVE-2026-35678 and vendor credits from Postiz and Stalwart, plus acknowledgments from NASA, WHO, Mercedes-Benz, LG, NFL and Eduplus.',
+      'Four CVEs (CVE-2025-61148, CVE-2026-35678, CVE-2026-141297, CVE-2026-149994) and vendor credits from Postiz and Stalwart, plus acknowledgments from NASA, WHO, Mercedes-Benz, LG, NFL and Eduplus.',
   },
   projects: {
     title: 'Projects | Vinay Sharma',
@@ -78,7 +78,7 @@ const person = {
   image: `${SITE}${PERSON.photo}`,
   jobTitle: 'Application Security Researcher',
   description:
-    'Application security researcher focused on web and API authorization and business logic, with two assigned CVEs (CVE-2025-61148, CVE-2026-35678) and acknowledgments from NASA, WHO, NFL, Mercedes-Benz, LG and Eduplus.',
+    'Application security researcher focused on web and API authorization and business logic, with four assigned CVEs (CVE-2025-61148, CVE-2026-35678, CVE-2026-141297, CVE-2026-149994) and acknowledgments from NASA, WHO, NFL, Mercedes-Benz, LG and Eduplus.',
   email: `mailto:${PERSON.email}`,
   worksFor: { '@type': 'Organization', name: 'Fiinny' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: EDUCATION.school },
