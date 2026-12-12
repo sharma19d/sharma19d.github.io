@@ -1,4 +1,4 @@
-import { useLayoutEffect, type ComponentType } from 'react'
+import { useEffect, useLayoutEffect, type ComponentType } from 'react'
 
 import { GlassToaster } from '@/components/liquid-glass/glass-toast'
 
@@ -11,6 +11,7 @@ import { AboutPage, ExperiencePage, MediaPage, ProjectsPage, ResearchPage } from
 import { REDIRECTS } from './site/content'
 import { toaster } from './site/showcase'
 import { Link, navigate, usePath } from './site/router'
+import { SITE, metaFor } from './seo'
 
 const ROUTES: Record<string, ComponentType> = {
   '/about': AboutPage,
@@ -18,6 +19,27 @@ const ROUTES: Record<string, ComponentType> = {
   '/projects': ProjectsPage,
   '/experience': ExperiencePage,
   '/media': MediaPage,
+}
+
+/** Keeps the head in step with the page (the build writes the same tags into each page's HTML). */
+function useHead(path: string) {
+  useEffect(() => {
+    const meta = metaFor(path)
+    const set = (selector: string, attr: string, value: string) => document.head.querySelector(selector)?.setAttribute(attr, value)
+    if (!meta) {
+      document.title = 'Page not found | Vinay Sharma'
+      return
+    }
+    const url = SITE + meta.path
+    document.title = meta.title
+    set('meta[name="description"]', 'content', meta.description)
+    set('link[rel="canonical"]', 'href', url)
+    set('meta[property="og:url"]', 'content', url)
+    set('meta[property="og:title"]', 'content', meta.title)
+    set('meta[property="og:description"]', 'content', meta.description)
+    set('meta[name="twitter:title"]', 'content', meta.title)
+    set('meta[name="twitter:description"]', 'content', meta.description)
+  }, [path])
 }
 
 function NotFound() {
@@ -42,6 +64,7 @@ export function App() {
       navigate(moved)
     }
   }, [moved])
+  useHead(moved ? '' : path)
   const home = path === '/'
   const Page = ROUTES[path]
   return (

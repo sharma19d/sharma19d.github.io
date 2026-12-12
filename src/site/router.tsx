@@ -5,7 +5,7 @@ import { flushSync } from 'react-dom'
 // are enough. GitHub Pages serves 404.html (a copy of the app) for deep links.
 
 const listeners = new Set<() => void>()
-const read = () => location.pathname.replace(/\/+$/, '') || '/'
+const read = () => location.pathname.replace(/(\/index)?\.html$/, '').replace(/\/+$/, '') || '/'
 
 if (typeof window !== 'undefined') window.addEventListener('popstate', () => listeners.forEach((l) => l()))
 
