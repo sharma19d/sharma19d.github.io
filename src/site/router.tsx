@@ -1,6 +1,8 @@
 import { useSyncExternalStore, type ComponentPropsWithRef, type MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 
+import { metaFor } from '../seo'
+
 // A small client router: the site is a handful of static pages, so history and one listener
 // are enough. GitHub Pages serves 404.html (a copy of the app) for deep links.
 
@@ -39,6 +41,9 @@ export function navigate(to: string, { sync = false }: { sync?: boolean } = {}) 
     history.replaceState(null, '', to)
     return
   }
+  // The title first, so analytics records the page it is about to show, not the one it left.
+  const meta = metaFor(path || '/')
+  if (meta) document.title = meta.title
   history.pushState(null, '', to)
   const run = () => listeners.forEach((l) => l())
   if (sync) flushSync(run)
